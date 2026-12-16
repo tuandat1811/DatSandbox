@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dat's Sandbox — góc phố nhỏ</title>
+<meta name="description" content="Sandbox cá nhân: nơi gom những gì mình học, làm và nghĩ.">
+<script>try{var t=localStorage.getItem("sandbox-theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"))}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='26' width='22' height='4' rx='2' fill='%233e6c5f'/><rect x='9' y='17' width='14' height='9' fill='%23d99a2b'/><rect x='12' y='10' width='8' height='7' fill='%23d99a2b'/><path d='M11 10 Q16 2 21 10Z' fill='%23b5372b'/></svg>">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.scene{margin-top:clamp(40px,8vw,110px)}
+.ground{background:var(--lake-deep);margin-top:-2px;padding:0 20px 70px;position:relative}
+.ground::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,var(--lake-deep),var(--paper-2))}
+.street{max-width:1120px;margin:auto;position:relative;z-index:1}
+.street-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 4px 22px;color:#fbf3df}
+.street-head h2{color:#fbf3df;margin:0;font-size:30px}
+.street-head p{margin:0;font-family:var(--hand);font-size:20px;opacity:.9}
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.shop{padding:0 24px 22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s;overflow:hidden}
+a.shop:hover{transform:translateY(-6px);color:var(--ink);box-shadow:0 22px 40px -18px rgba(20,30,20,.6)}
+/* mái hiên sọc như gian hàng phố cổ */
+.awning{height:30px;margin:0 -24px 6px;background:repeating-linear-gradient(90deg,var(--red) 0 26px,#fbf3df 26px 52px);
+  --m:radial-gradient(circle at 13px 0,#000 12.5px,transparent 13px) 0 100%/26px 13px repeat-x,linear-gradient(#000,#000) 0 0/100% 17px no-repeat;
+  -webkit-mask:var(--m);mask:var(--m);filter:drop-shadow(0 3px 2px rgba(60,30,10,.15))}
+:root[data-theme="night"] .awning{background:repeating-linear-gradient(90deg,var(--red) 0 26px,#3a4560 26px 52px)}
+.shop .ico{width:64px;height:64px;margin-top:6px}
+.shop h3{margin:4px 0 0;font-size:23px}
+.shop p{margin:0;color:var(--mute)}
+.shop .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.shop .go{font-family:var(--hand);font-size:20px;color:var(--red)}
+.shop.empty{background:transparent;border:2px dashed color-mix(in srgb,#fbf3df 50%,transparent);box-shadow:none;color:#fbf3df;align-items:center;justify-content:center;text-align:center;min-height:250px;padding-top:22px}
+.shop.empty::before{display:none}
+.shop.empty p{color:#fbf3df;opacity:.85;font-family:var(--hand);font-size:20px}
+.pbar{height:7px;border-radius:4px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--ochre);transition:width .6s}
+</style>
+</head>
+<body>
+<div class="sky">
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  <div class="stars"></div><div class="flies"></div><div class="seeds"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="26" width="22" height="4" rx="2" fill="var(--lake)"/><rect x="9" y="17" width="14" height="9" fill="var(--ochre)"/><rect x="12" y="10" width="8" height="7" fill="var(--ochre)"/><path d="M11 10 Q16 2 21 10Z" fill="var(--red)"/><path d="M14 26v-4a2 2 0 0 1 4 0v4z" fill="var(--tile)"/></svg>Dat's Sandbox</a>
+    <nav><a href="./" aria-current="page">Góc phố</a><a href="game-producer/">Game Producer</a><button class="theme-btn" type="button">☾</button></nav>
+  </header>
+
+
+  <!-- Hồ Gươm: phố xa, cầu Thê Húc, đền Ngọc Sơn, Tháp Rùa, phố cổ -->
+  <svg class="hills scene" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="rua">
+        <ellipse fill="var(--isle)" cx="770" cy="262" rx="64" ry="8"/>
+        <rect fill="var(--tower)" x="737" y="222" width="66" height="40"/>
+        <path fill="var(--tower-dark)" d="M760 262v-17a10 10 0 0 1 20 0v17z"/>
+        <path fill="var(--tower-dark)" d="M744 256v-12a5 5 0 0 1 10 0v12zM786 256v-12a5 5 0 0 1 10 0v12z"/>
+        <rect fill="var(--tower-dark)" x="731" y="217" width="78" height="6" rx="2"/>
+        <rect fill="var(--tower)" x="747" y="193" width="46" height="24"/>
+        <path fill="var(--tower-dark)" d="M763 217v-11a7 7 0 0 1 14 0v11z"/>
+        <rect fill="var(--tower-dark)" x="742" y="188" width="56" height="5" rx="2"/>
+        <rect fill="var(--tower)" x="757" y="170" width="26" height="18"/>
+        <circle fill="var(--tower-dark)" cx="770" cy="179" r="4"/>
+        <path fill="var(--tower-dark)" d="M753 171 Q770 150 787 171Z"/>
+        <rect fill="var(--tower-dark)" x="769" y="146" width="2" height="10"/>
+      </g>
+    </defs>
+
+    <path class="far" d="M0 215 L0 164 L24 156 L48 164 L48 132 L76 124 L104 132 L104 169 L121 161 L138 169 L138 150 L155 142 L172 150 L172 141 L189 133 L206 141 L206 171 L226 163 L246 171 L246 146 L263 138 L280 146 L280 169 L308 161 L336 169 L336 168 L356 160 L376 168 L376 170 L404 162 L432 170 L432 159 L449 151 L466 159 L466 137 L483 129 L500 137 L500 170 L528 162 L556 170 L556 171 L576 163 L596 171 L596 155 L616 147 L636 155 L636 164 L664 156 L692 164 L692 137 L709 129 L726 137 L726 138 L750 130 L774 138 L774 167 L794 159 L814 167 L814 150 L834 142 L854 150 L854 138 L871 130 L888 138 L888 137 L905 129 L922 137 L922 134 L939 126 L956 134 L956 142 L976 134 L996 142 L996 153 L1024 145 L1052 153 L1052 136 L1080 128 L1108 136 L1108 150 L1136 142 L1164 150 L1164 158 L1188 150 L1212 158 L1212 129 L1232 121 L1252 129 L1252 168 L1272 160 L1292 168 L1292 140 L1316 132 L1340 140 L1340 152 L1368 144 L1396 152 L1396 155 L1424 147 L1452 155 L1440 215 Z"/>
+
+    <!-- hàng cây ven hồ -->
+    <g class="sway"><rect class="trunk" x="36" y="170" width="8" height="50"/><circle class="tree" cx="40" cy="160" r="34"/><circle class="tree2" cx="22" cy="150" r="18"/><circle fill="var(--ochre)" cx="55" cy="146" r="5"/><circle fill="var(--ochre)" cx="30" cy="172" r="4"/></g>
+    <g class="sway"><rect class="trunk" x="596" y="176" width="8" height="44"/><circle class="tree" cx="600" cy="166" r="30"/><circle class="tree2" cx="616" cy="156" r="16"/><circle fill="var(--ochre)" cx="586" cy="158" r="4"/></g>
+    <g class="sway"><rect class="trunk" x="668" y="186" width="7" height="34"/><circle class="tree2" cx="671" cy="178" r="22"/><circle class="tree" cx="660" cy="186" r="13"/></g>
+    <g class="sway"><rect class="trunk" x="900" y="172" width="8" height="48"/><circle class="tree" cx="904" cy="160" r="34"/><circle class="tree2" cx="888" cy="150" r="17"/><circle fill="var(--ochre)" cx="920" cy="150" r="5"/><circle fill="var(--ochre)" cx="896" cy="176" r="4"/></g>
+
+    <!-- phố cổ: nhà ống tường vàng, mái ngói, cửa chớp xanh -->
+    <g>
+      <rect class="wall" x="980" y="123" width="56" height="92"/><path class="tile" d="M977 125 L1008 109 L1039 125Z"/>
+      <rect class="win" x="990" y="137" width="13" height="16" rx="2"/><rect class="win" x="1012" y="137" width="13" height="16" rx="2"/><rect class="win" x="990" y="167" width="13" height="16" rx="2"/><rect class="win" x="1012" y="167" width="13" height="16" rx="2"/><rect class="tile" x="1000" y="195" width="17" height="20"/>
+      <rect class="wall2" x="1036" y="95" width="48" height="120"/><path class="tile" d="M1033 97 L1060 81 L1087 97Z"/>
+      <rect class="win" x="1045" y="109" width="12" height="16" rx="2"/><rect class="win" x="1064" y="109" width="12" height="16" rx="2"/><rect class="win" x="1045" y="139" width="12" height="16" rx="2"/><rect class="win" x="1064" y="139" width="12" height="16" rx="2"/><rect class="win" x="1045" y="169" width="12" height="16" rx="2"/><rect class="win" x="1064" y="169" width="12" height="16" rx="2"/><rect class="tile" x="1053" y="195" width="14" height="20"/>
+      <rect class="wall" x="1084" y="135" width="62" height="80"/><path class="tile" d="M1081 137 L1115 121 L1149 137Z"/>
+      <rect class="win" x="1095" y="149" width="15" height="16" rx="2"/><rect class="win" x="1120" y="149" width="15" height="16" rx="2"/><rect class="win" x="1095" y="179" width="15" height="16" rx="2"/><rect class="win" x="1120" y="179" width="15" height="16" rx="2"/><rect class="tile" x="1106" y="195" width="19" height="20"/>
+      <rect class="wall2" x="1146" y="107" width="52" height="108"/><path class="tile" d="M1143 109 L1172 93 L1201 109Z"/>
+      <rect class="win" x="1155" y="121" width="12" height="16" rx="2"/><rect class="win" x="1176" y="121" width="12" height="16" rx="2"/><rect class="win" x="1155" y="151" width="12" height="16" rx="2"/><rect class="win" x="1176" y="151" width="12" height="16" rx="2"/><rect class="win" x="1155" y="181" width="12" height="16" rx="2"/><rect class="win" x="1176" y="181" width="12" height="16" rx="2"/><rect class="tile" x="1164" y="195" width="16" height="20"/>
+      <rect class="wall" x="1198" y="129" width="60" height="86"/><path class="tile" d="M1195 131 L1228 115 L1261 131Z"/>
+      <rect class="win" x="1209" y="143" width="14" height="16" rx="2"/><rect class="win" x="1233" y="143" width="14" height="16" rx="2"/><rect class="win" x="1209" y="173" width="14" height="16" rx="2"/><rect class="win" x="1233" y="173" width="14" height="16" rx="2"/><rect class="tile" x="1219" y="195" width="18" height="20"/>
+      <rect class="wall2" x="1258" y="91" width="50" height="124"/><path class="tile" d="M1255 93 L1283 77 L1311 93Z"/>
+      <rect class="win" x="1267" y="105" width="12" height="16" rx="2"/><rect class="win" x="1287" y="105" width="12" height="16" rx="2"/><rect class="win" x="1267" y="135" width="12" height="16" rx="2"/><rect class="win" x="1287" y="135" width="12" height="16" rx="2"/><rect class="win" x="1267" y="165" width="12" height="16" rx="2"/><rect class="win" x="1287" y="165" width="12" height="16" rx="2"/><rect class="tile" x="1276" y="195" width="15" height="20"/>
+      <rect class="wall" x="1308" y="119" width="66" height="96"/><path class="tile" d="M1305 121 L1341 105 L1377 121Z"/>
+      <rect class="win" x="1320" y="133" width="16" height="16" rx="2"/><rect class="win" x="1346" y="133" width="16" height="16" rx="2"/><rect class="win" x="1320" y="163" width="16" height="16" rx="2"/><rect class="win" x="1346" y="163" width="16" height="16" rx="2"/><rect class="tile" x="1331" y="195" width="20" height="20"/>
+      <rect class="wall2" x="1374" y="103" width="70" height="112"/><path class="tile" d="M1371 105 L1409 89 L1447 105Z"/>
+      <rect class="win" x="1387" y="117" width="17" height="16" rx="2"/><rect class="win" x="1415" y="117" width="17" height="16" rx="2"/><rect class="win" x="1387" y="147" width="17" height="16" rx="2"/><rect class="win" x="1415" y="147" width="17" height="16" rx="2"/><rect class="win" x="1387" y="177" width="17" height="16" rx="2"/><rect class="win" x="1415" y="177" width="17" height="16" rx="2"/><rect class="tile" x="1398" y="195" width="21" height="20"/>
+    </g>
+
+    <!-- bờ hồ và mặt nước -->
+    <rect class="tree" x="0" y="213" width="1440" height="8"/>
+    <rect class="lake" x="0" y="220" width="1440" height="100"/>
+    <rect class="lake-deep" x="0" y="292" width="1440" height="28" opacity=".6"/>
+
+    <!-- đèn đường ven hồ -->
+    <g><rect class="trunk" x="958" y="182" width="3" height="34"/><circle class="lamp glow" cx="959.5" cy="180" r="5"/></g>
+    <g><rect class="trunk" x="568" y="182" width="3" height="34"/><circle class="lamp glow" cx="569.5" cy="180" r="5"/></g>
+
+    <!-- đền Ngọc Sơn trên đảo nhỏ -->
+    <ellipse class="tree" cx="478" cy="222" rx="80" ry="10"/>
+    <circle class="tree" cx="420" cy="200" r="20"/><circle class="tree2" cx="535" cy="198" r="22"/>
+    <rect class="wall2" x="448" y="194" width="60" height="26"/>
+    <path class="tile" d="M436 197 Q440 188 450 187 L506 187 Q516 188 520 197 Z"/>
+    <rect class="red" fill="var(--red)" x="470" y="203" width="16" height="17"/>
+
+    <!-- cầu Thê Húc -->
+    <g>
+      <path class="rail" d="M150 217.4v-12M180 208.9v-12M210 202.4v-12M240 197.9v-12M270 195.5v-12M300 195.1v-12M330 196.8v-12M360 200.5v-12M390 206.2v-12"/>
+      <path class="bridge" d="M120 216 Q270 158 420 202" style="stroke-width:3"/>
+      <path class="bridge" d="M120 228 Q270 170 420 214"/>
+      <path class="rail" d="M180 210v18M240 199v29M300 197v31M360 202v26" style="stroke-width:4"/>
+    </g>
+
+    <!-- Tháp Rùa và bóng nước -->
+    <use href="#rua"/>
+    <use href="#rua" transform="translate(0 524) scale(1 -1)" opacity=".18"/>
+
+    <!-- gợn sóng -->
+    <path class="ripple" d="M90 250 h60 M260 276 h90 M600 248 h70 M880 284 h80 M1050 254 h110 M1260 278 h70"/>
+    <path class="ripple" d="M180 300 h50 M480 292 h80 M1180 300 h60" style="animation-delay:-2s"/>
+  </svg>
+</div>
+
+<main class="ground">
+  <div class="street">
+    <div class="street-head">
+      <h2>Các con phố</h2>
+      <p>mỗi phố một nghề, như phố phường Hà Nội</p>
+    </div>
+
+    <div class="shops">
+      <!--
+        Thêm nội dung mới: copy một thẻ <a class="shop paper"> bên dưới,
+        đổi link, biểu tượng, tiêu đề và mô tả.
+      -->
+      <a class="shop paper" href="game-producer/">
+        <div class="awning" aria-hidden="true"></div>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="20" width="48" height="30" rx="14" fill="var(--lake)"/>
+          <rect x="17" y="31" width="12" height="4" rx="2" fill="var(--paper)"/><rect x="21" y="27" width="4" height="12" rx="2" fill="var(--paper)"/>
+          <circle cx="42" cy="30" r="3" fill="var(--ochre)"/><circle cx="48" cy="36" r="3" fill="var(--red)"/>
+          <path d="M32 20 C 32 12 38 10 40 6" stroke="var(--tile)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="chip">Phố Hàng Game</span>
+        <h3>Học viện Game Producer</h3>
+        <p>30 bài về product và business của game: thị trường, economy, release mobile, Steam, console, monetization, metrics, LiveOps, UA, P&amp;L và pháp lý Việt Nam.</p>
+        <div class="pbar" aria-hidden="true"><i id="gpBar"></i></div>
+        <div class="meta"><span class="chip" id="gpCount">30 bài</span><span class="chip">4 máy tính số liệu</span></div>
+        <span class="go">Rẽ vào phố →</span>
+      </a>
+
+      <div class="shop paper empty">
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54h44M14 54V28M50 54V28M8 28l6-12h36l6 12z"/><path d="M26 54V40h12v14"/></svg>
+        <p>Mặt bằng còn trống.<br>Gian hàng tiếp theo sẽ mở ở đây.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot"><span class="hand">Dat's Sandbox</span> · Hà Nội, chậm mà chắc · 2026</footer>
+
+<script src="assets/sandbox.js"></script>
+<script>
+/* Hiện tiến độ học Game Producer (đọc từ cùng localStorage của trang bài học) */
+try{var d=(JSON.parse(localStorage.getItem("gp-academy-v1"))||{}).done||{},n=Object.keys(d).length;
+ if(n){document.getElementById("gpCount").textContent=n+"/30 bài đã đọc";document.getElementById("gpBar").style.width=n/30*100+"%"}}catch(e){}
+</script>
+</body>
+</html>
