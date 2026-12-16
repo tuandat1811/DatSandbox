@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lạc đường rồi — Dat's Sandbox</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem("sandbox-theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"))}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='26' width='22' height='4' rx='2' fill='%233e6c5f'/><rect x='9' y='17' width='14' height='9' fill='%23d99a2b'/><rect x='12' y='10' width='8' height='7' fill='%23d99a2b'/><path d='M11 10 Q16 2 21 10Z' fill='%23b5372b'/></svg>">
+<!-- Đường dẫn tuyệt đối: trang 404 có thể hiện ở bất kỳ độ sâu nào -->
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+body{display:flex;flex-direction:column}
+.sky{flex:1;display:flex;flex-direction:column}
+.topbar{width:100%}
+.lost{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end;max-width:1000px;width:100%;margin:auto;padding:10px 24px 0}
+.lost .scene404{width:100%;max-width:360px;justify-self:center;display:block}
+.copy{padding-bottom:40px}
+.copy .chip{margin-bottom:10px}
+.copy h1{font-size:clamp(34px,5.4vw,56px);margin:0 0 10px}
+.copy h1 em{color:var(--red);font-style:italic}
+.copy p{margin:0 0 8px;color:var(--mute);font-size:17px;max-width:440px}
+.copy .hand-note{font-family:var(--hand);font-size:20px;color:var(--tile);margin:14px 0 22px;display:inline-block;transform:rotate(-1.5deg)}
+.copy .acts{display:flex;gap:10px;flex-wrap:wrap}
+/* biển tên phố */
+.plate-bg{fill:#2c5d8f}.plate-line{stroke:#fdf8ec;stroke-width:2.5;fill:none}
+.plate-txt{fill:#fdf8ec;font:700 30px var(--head)}
+.plate-sub{fill:#fdf8ec;font:15px var(--body);letter-spacing:1px}
+:root[data-theme="night"] .plate-bg{fill:#2a4a70}
+.pole{fill:#5d5a52}:root[data-theme="night"] .pole{fill:#8c887c}
+.arm{fill:none;stroke:#5d5a52;stroke-width:7;stroke-linecap:round}:root[data-theme="night"] .arm{stroke:#8c887c}
+.lamp-head{fill:#3d3b36}:root[data-theme="night"] .lamp-head{fill:#77736a}
+.bulb{fill:var(--lamp);animation:flicker 5s infinite}
+:root[data-theme="night"] .bulb{filter:drop-shadow(0 0 10px #ffd46b)}
+.beam{fill:var(--lamp);opacity:0}
+:root[data-theme="night"] .beam{opacity:.13}
+@keyframes flicker{0%,18%,22%,60%,64%,100%{opacity:1}20%,62%{opacity:.35}}
+.cat{fill:#3a2f25}:root[data-theme="night"] .cat{fill:#0e1522}
+.cat .eye{fill:var(--ochre)}
+.cat .tail{fill:none;stroke:#3a2f25;stroke-width:7;stroke-linecap:round}:root[data-theme="night"] .cat .tail{stroke:#0e1522}
+.tail{animation:wag 3s ease-in-out infinite;transform-origin:0 100%;transform-box:fill-box}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+.strip{display:block;width:100%;height:80px}
+@media (max-width:720px){
+  .lost{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:0}
+  .lost .scene404{max-width:230px}
+  .copy p{margin-left:auto;margin-right:auto}
+  .copy .acts{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="sky">
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  <div class="stars"></div><div class="flies"></div><div class="seeds"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="26" width="22" height="4" rx="2" fill="var(--lake)"/><rect x="9" y="17" width="14" height="9" fill="var(--ochre)"/><rect x="12" y="10" width="8" height="7" fill="var(--ochre)"/><path d="M11 10 Q16 2 21 10Z" fill="var(--red)"/><path d="M14 26v-4a2 2 0 0 1 4 0v4z" fill="var(--tile)"/></svg>Dat's Sandbox</a>
+    <nav><a href="/">Góc phố</a><a href="/game-producer/">Game Producer</a><button class="theme-btn" type="button">☾</button></nav>
+  </header>
+
+  <main class="lost">
+    <!-- cột đèn đường, biển tên "Phố 404" và chú mèo ngồi gốc cột -->
+    <svg class="scene404" viewBox="0 0 300 380" aria-hidden="true">
+      <path class="beam" d="M196 92 L150 380 L300 380 L230 92Z"/>
+      <rect class="pole" x="96" y="60" width="9" height="310" rx="3"/>
+      <rect class="pole" x="86" y="362" width="29" height="10" rx="3"/>
+      <path class="arm" d="M100 66 C 120 40 180 40 210 70"/>
+      <path class="lamp-head" d="M196 70 h30 l8 18 h-46z"/>
+      <ellipse class="bulb" cx="211" cy="92" rx="12" ry="6"/>
+      <g transform="translate(18 150)">
+        <rect class="plate-bg" x="0" y="0" width="170" height="86" rx="6"/>
+        <rect class="plate-line" x="7" y="7" width="156" height="72" rx="3"/>
+        <text class="plate-sub" x="85" y="30" text-anchor="middle">PHỐ</text>
+        <text class="plate-txt" x="85" y="64" text-anchor="middle">404</text>
+      </g>
+      <rect class="pole" x="40" y="236" width="5" height="10"/><rect class="pole" x="160" y="236" width="5" height="10"/>
+      <g class="cat" transform="translate(130 318)">
+        <path class="tail" d="M40 50 q26 -4 22 -30"/>
+        <ellipse cx="26" cy="38" rx="22" ry="17"/>
+        <circle cx="14" cy="16" r="13"/>
+        <path d="M3 9 l2 -12 l8 8z M17 5 l8 -9 l1 13z"/>
+        <circle class="eye" cx="10" cy="15" r="2.2"/><circle class="eye" cx="19" cy="15" r="2.2"/>
+      </g>
+    </svg>
+
+    <div class="copy">
+      <span class="chip">Lỗi 404 · lạc đường</span>
+      <h1>Ngõ này<br><em>không có nhà</em></h1>
+      <p>Hà Nội có 36 phố phường, nhưng không có con phố bạn vừa tìm. Có thể đường dẫn đã cũ, hoặc gõ nhầm một chữ.</p>
+      <span class="hand-note">~ chú mèo ngồi đây cũng không biết ~</span>
+      <div class="acts">
+        <a class="btn pri" href="/">← Về góc phố</a>
+        <a class="btn" href="/game-producer/">Học viện Game Producer</a>
+      </div>
+    </div>
+  </main>
+
+  <svg class="strip hills" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="far" transform="translate(0 -52) scale(1 .52)" d="M0 215 L0 164 L24 156 L48 164 L48 132 L76 124 L104 132 L104 169 L121 161 L138 169 L138 150 L155 142 L172 150 L172 141 L189 133 L206 141 L206 171 L226 163 L246 171 L246 146 L263 138 L280 146 L280 169 L308 161 L336 169 L336 168 L356 160 L376 168 L376 170 L404 162 L432 170 L432 159 L449 151 L466 159 L466 137 L483 129 L500 137 L500 170 L528 162 L556 170 L556 171 L576 163 L596 171 L596 155 L616 147 L636 155 L636 164 L664 156 L692 164 L692 137 L709 129 L726 137 L726 138 L750 130 L774 138 L774 167 L794 159 L814 167 L814 150 L834 142 L854 150 L854 138 L871 130 L888 138 L888 137 L905 129 L922 137 L922 134 L939 126 L956 134 L956 142 L976 134 L996 142 L996 153 L1024 145 L1052 153 L1052 136 L1080 128 L1108 136 L1108 150 L1136 142 L1164 150 L1164 158 L1188 150 L1212 158 L1212 129 L1232 121 L1252 129 L1252 168 L1272 160 L1292 168 L1292 140 L1316 132 L1340 140 L1340 152 L1368 144 L1396 152 L1396 155 L1424 147 L1452 155 L1440 215 Z"/>
+    <rect class="tree" x="0" y="57" width="1440" height="5"/>
+    <rect class="lake" x="0" y="61" width="1440" height="19"/>
+    <path class="ripple" d="M120 70 h60 M520 74 h80 M980 69 h70 M1300 74 h60"/>
+  </svg>
+</div>
+
+<script src="/assets/sandbox.js"></script>
+</body>
+</html>
