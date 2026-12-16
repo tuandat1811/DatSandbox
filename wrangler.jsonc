@@ -1,9 +1,0 @@
-// Cloudflare Workers: phục vụ site tĩnh từ thư mục gốc repo.
-{
-  "name": "datsandbox",
-  "compatibility_date": "2026-10-01",
-  "assets": {
-    "directory": "./",
-    "html_handling": "auto-trailing-slash"
-  }
-}

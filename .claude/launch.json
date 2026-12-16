@@ -4,7 +4,7 @@
     {
       "name": "sandbox",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5173", "--directory", "D:/Project/DatSandbox"],
+      "runtimeArgs": ["-m", "http.server", "5173", "--directory", "D:/Project/DatSandbox/public"],
       "port": 5173
     }
   ]
