@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiệm ảnh nhỏ — Dat's Sandbox</title>
+<meta name="description" content="17 bài tiếng Việt về chụp ảnh và chỉnh sửa ảnh cơ bản: chủ thể, bố cục, ánh sáng, màu sắc, phơi sáng, lấy nét, ống kính, RAW, tạo dáng, chọn ảnh, chỉnh sáng, chỉnh màu, mặt nạ, retouch và xuất ảnh.">
+<script>try{var t=localStorage.getItem("sandbox-theme");document.documentElement.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"))}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='26' width='22' height='4' rx='2' fill='%233e6c5f'/><rect x='9' y='17' width='14' height='9' fill='%23d99a2b'/><rect x='12' y='10' width='8' height='7' fill='%23d99a2b'/><path d='M11 10 Q16 2 21 10Z' fill='%23b5372b'/></svg>">
+<link rel="stylesheet" href="../assets/theme.css">
+<style>
+/* ---------- Đầu trang ---------- */
+.head{max-width:1120px;margin:auto;padding:12px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:end}
+.head h1{margin:6px 0 4px;font-size:clamp(30px,4.6vw,46px)}
+.head p{margin:0;color:var(--mute);max-width:620px}
+.progress{padding:16px 18px}
+.progress .lbl{display:flex;justify-content:space-between;font-family:var(--hand);font-size:19px;margin-bottom:6px}
+.vine{position:relative;height:12px;border-radius:8px;background:var(--soft);overflow:visible}
+.vine i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;background:linear-gradient(90deg,var(--ochre),var(--red));transition:width .5s}
+.vine i::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:20px;border-radius:7px;background:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--ochre) 45%,transparent)}
+.search{position:relative;margin-top:12px}
+.search input{width:100%;font:inherit;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px 9px 38px}
+.search svg{position:absolute;left:13px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--mute)}
+.strip{display:block;width:100%;height:70px;margin-top:10px}
+
+/* ---------- Khung chính ---------- */
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;max-width:1120px;margin:auto;padding:22px 20px 40px;align-items:start}
+.toc{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding:14px 10px;scrollbar-width:thin}
+.toc h4{font:19px/1.2 var(--hand);color:var(--tile);margin:14px 10px 6px;display:flex;gap:8px;align-items:center}
+.toc h4:first-child{margin-top:2px}
+.toc h4::before{content:"";width:8px;height:12px;border-radius:4px;background:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--ochre) 50%,transparent)}
+.toc a{display:flex;gap:10px;padding:6px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.4}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a b{color:var(--mute);min-width:20px;font-variant-numeric:tabular-nums;font-weight:600}
+.toc a.on{background:var(--soft);font-weight:700;box-shadow:inset 3px 0 0 var(--lake)}
+.toc a.done b{color:var(--lake)}
+.toc a.done::after{content:"✓";color:var(--lake);font-weight:700;margin-left:auto}
+.toc .none{padding:8px 10px;color:var(--mute);font-size:14px;display:none}
+
+/* ---------- Bài học ---------- */
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:34px 38px 28px;margin-bottom:18px;scroll-margin-top:14px;position:relative}
+.lesson::before{content:attr(data-n);position:absolute;top:-16px;left:30px;font:20px/1 var(--hand);background:var(--red);color:#fffaf0;padding:7px 14px 6px;border-radius:999px;transform:rotate(-3deg)}
+.lesson h2{margin:4px 0 8px;font-size:28px}
+.lesson h3{font-size:19.5px;margin:30px 0 10px;display:flex;gap:10px;align-items:baseline}
+.lesson h3::before{content:"❀";color:var(--lake-2);font-size:15px}
+.calc h3::before{content:"✎";color:var(--tile)}
+.lesson li{margin-bottom:5px}
+.lesson li::marker{color:var(--lake)}
+.goal{margin:0 0 6px;color:var(--tile);font-family:var(--hand);font-size:20px;line-height:1.45}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);color:var(--lake);font-weight:700}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--paper-2) 45%,transparent)}
+.case{background:color-mix(in srgb,var(--ochre) 14%,var(--paper));border:1px solid color-mix(in srgb,var(--ochre) 35%,transparent);border-radius:4px 16px 16px 16px;padding:14px 18px;margin-top:20px;position:relative}
+.case::after{content:"";position:absolute;top:-9px;right:22px;width:44px;height:16px;background:color-mix(in srgb,var(--wall) 70%,transparent);transform:rotate(4deg);border-radius:2px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--paper-2);border:1px dashed var(--tile);border-radius:12px;padding:12px 14px;overflow-x:auto;margin:10px 0}
+.lesson input,.lesson select{font:inherit;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;width:100%}
+.lesson label{font-size:14px;color:var(--mute);display:block}
+.calc{border:2px solid var(--tile);border-radius:16px;padding:18px 20px;margin-top:20px;background:color-mix(in srgb,var(--tile) 6%,var(--paper))}
+.calc h3{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.out{margin-top:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--lake)}
+#kOut{font-weight:700;color:var(--lake);margin-top:8px;font-variant-numeric:tabular-nums}
+.why{color:var(--mute);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px dashed var(--line)}
+body.js .lesson{display:none}
+body.js .lesson.on{display:block;animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:860px){
+  .head{grid-template-columns:minmax(0,1fr)}
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;max-height:none;display:flex;overflow-x:auto;gap:2px;padding:8px}
+  .toc h4{display:none}.toc a{white-space:nowrap}
+  .lesson{padding:28px 18px 20px}
+}
+/* ---------- Riêng cho Xưởng phim ---------- */
+.lesson h3.practice::before{content:"▶";color:var(--red);font-size:13px}
+.practice+ol li::marker,.practice+ul li::marker{color:var(--red)}
+.fig{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper-2) 50%,var(--paper))}
+.fig svg{display:block;width:100%;height:auto;max-height:260px}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}
+.fig text{font:13px var(--body);fill:var(--ink)}
+.fig .ln{stroke:var(--ink);stroke-width:2;fill:none}
+.fig .axis{stroke:var(--red);stroke-width:2.5;stroke-dasharray:8 6}
+.fig .ok{fill:var(--lake)}.fig .no{fill:var(--red);opacity:.5}
+.fig .act{fill:var(--ochre)}.fig .lt{fill:var(--wall-2)}
+.fig .clipv{fill:var(--lake-2)}.fig .clipa{fill:var(--ochre)}
+.warn{color:var(--red);font-weight:700}
+.fig .grid3{stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 4}
+.fig .frame{fill:color-mix(in srgb,var(--sky-top) 45%,var(--paper));stroke:var(--line);stroke-width:2}
+.fig .hist{fill:var(--lake-2)}
+.fig .clip{fill:var(--red)}
+</style>
+</head>
+<body>
+<div class="sky">
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  <div class="stars"></div><div class="flies"></div>
+  <header class="topbar">
+    <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="26" width="22" height="4" rx="2" fill="var(--lake)"/><rect x="9" y="17" width="14" height="9" fill="var(--ochre)"/><rect x="12" y="10" width="8" height="7" fill="var(--ochre)"/><path d="M11 10 Q16 2 21 10Z" fill="var(--red)"/><path d="M14 26v-4a2 2 0 0 1 4 0v4z" fill="var(--tile)"/></svg>Dat's Sandbox</a>
+    <nav><a href="../">Góc phố</a><a href="../game-producer/">Game Producer</a><a href="../lam-phim/">Làm phim</a><a href="./" aria-current="page">Chụp ảnh</a><button class="theme-btn" type="button">☾</button></nav>
+  </header>
+  <div class="head">
+    <div>
+      <span class="chip">Phố Hàng Ảnh</span>
+      <h1>Tiệm ảnh nhỏ</h1>
+      <p>17 bài chụp ảnh và chỉnh sửa ảnh cơ bản: nhìn và dựng khung hình, làm chủ máy ảnh, rồi chọn, chỉnh và xuất ảnh. Mỗi bài có phần kiến thức và bài tập để luyện tay.</p>
+    </div>
+    <div class="progress paper">
+      <div class="lbl"><span>Cuộn phim đã rửa</span><span id="count">0/17 bài đã đọc</span></div>
+      <div class="vine"><i id="prog"></i></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="find" placeholder="Tìm: histogram, RAW, mặt nạ…" aria-label="Tìm trong các bài"></label>
+    </div>
+  </div>
+  <svg class="strip hills" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="far" transform="translate(0 -52) scale(1 .52)" d="M0 215 L0 164 L24 156 L48 164 L48 132 L76 124 L104 132 L104 169 L121 161 L138 169 L138 150 L155 142 L172 150 L172 141 L189 133 L206 141 L206 171 L226 163 L246 171 L246 146 L263 138 L280 146 L280 169 L308 161 L336 169 L336 168 L356 160 L376 168 L376 170 L404 162 L432 170 L432 159 L449 151 L466 159 L466 137 L483 129 L500 137 L500 170 L528 162 L556 170 L556 171 L576 163 L596 171 L596 155 L616 147 L636 155 L636 164 L664 156 L692 164 L692 137 L709 129 L726 137 L726 138 L750 130 L774 138 L774 167 L794 159 L814 167 L814 150 L834 142 L854 150 L854 138 L871 130 L888 138 L888 137 L905 129 L922 137 L922 134 L939 126 L956 134 L956 142 L976 134 L996 142 L996 153 L1024 145 L1052 153 L1052 136 L1080 128 L1108 136 L1108 150 L1136 142 L1164 150 L1164 158 L1188 150 L1212 158 L1212 129 L1232 121 L1252 129 L1252 168 L1272 160 L1292 168 L1292 140 L1316 132 L1340 140 L1340 152 L1368 144 L1396 152 L1396 155 L1424 147 L1452 155 L1440 215 Z"/>
+    <rect class="tree" x="0" y="57" width="1440" height="5"/>
+    <rect class="lake" x="0" y="61" width="1440" height="19"/>
+    <path class="ripple" d="M120 70 h60 M520 74 h80 M980 69 h70 M1300 74 h60"/>
+  </svg>
+</div>
+
+<div class="wrap">
+<nav class="toc paper" id="nav" aria-label="Danh sách bài"></nav>
+<main>
+
+<!-- ================= CHẶNG 1: NỀN TẢNG HÌNH ẢNH ================= -->
+
+<section class="lesson" id="bai-1" data-t="Chủ thể và ý đồ">
+<h2>Bài 1. Chủ thể và ý đồ</h2><p class="goal">Trước khi bấm máy, trả lời được: người xem cần nhìn vào đâu đầu tiên, và ảnh muốn họ cảm thấy gì?</p>
+<h3>Ba câu hỏi trước mỗi lần bấm</h3><ol><li><b>Chủ thể là gì?</b> Một người, một bàn tay, một vệt nắng, một mối quan hệ giữa hai thứ. Nếu phải nói "cả cảnh này đẹp" thì ảnh thường chưa có chủ thể.</li><li><b>Ảnh muốn nói hay gợi cảm giác gì?</b> Bình yên, cô đơn, náo nhiệt, ấm áp, tò mò. Một từ là đủ.</li><li><b>Cái gì trong khung giúp, cái gì cản?</b> Mỗi chi tiết hoặc góp phần, hoặc đang tranh sự chú ý với chủ thể.</li></ol>
+<h3>Chụp là chọn và loại bỏ</h3><p>Người mới thường cố đưa thêm vào khung; người chụp lâu năm thường loại bớt ra. Trước khi bấm, nhìn quanh mép khung và hỏi: bỏ chi tiết này đi thì ảnh có yếu đi không? Nếu không, bước lại gần hơn, đổi góc, hoặc dời đồ vật.</p><div class="tw"><table><tr><th>Ảnh muốn gợi</th><th>Chọn gì vào khung</th><th>Bỏ gì ra</th></tr><tr><td>Bình yên</td><td>Khoảng trống, đường ngang, màu dịu, ánh sáng mềm</td><td>Chi tiết rối, màu chói, đường chéo gắt</td></tr><tr><td>Náo nhiệt</td><td>Nhiều lớp người, chuyển động, màu mạnh</td><td>Khoảng trống lớn làm loãng</td></tr><tr><td>Cô đơn</td><td>Một người nhỏ trong không gian lớn, khoảng trống âm</td><td>Người khác gần chủ thể</td></tr><tr><td>Thân mật</td><td>Chi tiết gần: bàn tay, ánh mắt, chất liệu</td><td>Bối cảnh xa không liên quan</td></tr></table></div>
+<h3>Khoảnh khắc</h3><ul><li><b>Đỉnh của hành động:</b> lúc quả bóng rời tay, lúc cười to nhất, lúc chân chạm đất.</li><li><b>Khoảnh khắc trước và sau:</b> sự chờ đợi trước khi thổi nến, khoảng lặng sau khi nhận tin. Thường giàu cảm xúc hơn chính sự kiện.</li><li><b>Chờ cho cảnh tự hoàn chỉnh:</b> chọn bối cảnh đẹp trước, rồi chờ người hoặc ánh sáng "đi vào" đúng chỗ.</li></ul>
+<h3>Chi tiết kể chuyện</h3><p>Một chiếc ấm sứt vòi trên bàn, đôi dép tổ ong cạnh cửa, vết sơn trên tay người thợ: các chi tiết nhỏ cho biết về con người và nơi chốn mà không cần chú thích. Chụp một bộ ảnh thì luôn có vài ảnh chi tiết xen giữa ảnh rộng.</p>
+<div class="case"><b>Tình huống:</b> chụp quán phở sáng sớm, ảnh đầu tiên lấy cả gian quán, nhìn lại thấy rối và không có điểm dừng mắt. Chọn chủ thể là bàn tay bà chủ chần bánh, ý đồ là "hơi ấm buổi sáng". Bước lại gần, hạ máy ngang nồi nước dùng, chờ lúc hơi nóng bốc lên ngược sáng. Bối cảnh quán chỉ còn là một vùng mờ ấm phía sau.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp 10 ảnh trong một giờ, trước mỗi ảnh viết một dòng: "chủ thể là…, cảm giác là…".</li><li>Chụp một cảnh ba lần: lần đầu như bình thường, lần hai bỏ bớt một nửa thứ trong khung, lần ba chỉ giữ một chi tiết. So xem bản nào rõ ý nhất.</li><li>Chọn một vị trí, đứng đó 15 phút và chờ một khoảnh khắc "hoàn chỉnh" cảnh.</li></ol>
+</section>
+
+<section class="lesson" id="bai-2" data-t="Bố cục">
+<h2>Bài 2. Bố cục</h2><p class="goal">Sắp xếp các yếu tố trong khung, kiểm tra mép ảnh và loại bỏ chi tiết gây xao nhãng.</p>
+<h3>Mắt người xem đi theo đâu</h3><p>Mắt bị hút về vùng <b>sáng nhất</b>, <b>tương phản nhất</b>, <b>nét nhất</b>, <b>màu khác biệt</b>, và về <b>khuôn mặt, chữ viết</b>. Bố cục là sắp các yếu tố này sao cho điểm hút mạnh nhất trùng với chủ thể.</p>
+<h3>Các công cụ bố cục</h3><figure class="fig"><svg viewBox="0 0 520 240" role="img" aria-label="Lưới một phần ba"><rect class="frame" x="70" y="10" width="360" height="216" rx="6"/><path class="grid3" d="M190 10V226M310 10V226M70 82H430M70 154H430"/><circle class="act" cx="310" cy="82" r="11"/><circle class="act" cx="190" cy="82" r="6" opacity=".5"/><circle class="act" cx="190" cy="154" r="6" opacity=".5"/><circle class="act" cx="310" cy="154" r="6" opacity=".5"/><path class="ln" d="M70 190 C 180 170, 260 150, 430 140"/><text x="440" y="86">giao điểm</text><text x="440" y="146">đường chân trời</text><text x="440" y="164">đặt ở 1/3</text></svg><figcaption>Lưới một phần ba: đặt chủ thể gần giao điểm, đường chân trời gần đường ngang trên hoặc dưới. Đây là điểm xuất phát, không phải luật.</figcaption></figure><div class="tw"><table><tr><th>Công cụ</th><th>Cách dùng</th><th>Cảm giác</th></tr><tr><td>Cân bằng thị giác</td><td>Vật lớn, tối, sáng hay đỏ thì "nặng" hơn. Cân một chủ thể lớn bằng một chi tiết nhỏ ở phía bên kia</td><td>Ổn định nhưng không cứng</td></tr><tr><td>Đường dẫn</td><td>Con đường, bờ tường, hàng rào, ánh nhìn dẫn vào chủ thể</td><td>Có chiều sâu, có hướng đi</td></tr><tr><td>Khoảng trống</td><td>Để trống một phần lớn khung (trời, tường, nước)</td><td>Thoáng, tối giản, cô đơn</td></tr><tr><td>Đối xứng</td><td>Đặt chủ thể chính giữa, hai bên giống nhau. Đối xứng phải gần như hoàn hảo; lệch ít trông như lỗi</td><td>Trang trọng, tĩnh, có trật tự</td></tr><tr><td>Lặp lại và phá mẫu</td><td>Hàng cửa sổ, chồng ghế; thêm một yếu tố khác biệt</td><td>Nhịp điệu, và bất ngờ ở chỗ phá mẫu</td></tr><tr><td>Khung trong khung</td><td>Cửa, vòm, cành cây bao quanh chủ thể</td><td>Tập trung, chiều sâu, cảm giác nhìn trộm</td></tr><tr><td>Tỷ lệ</td><td>Đặt người cạnh vật lớn để cho thấy độ lớn</td><td>Hùng vĩ hoặc nhỏ bé</td></tr></table></div>
+<h3>Kiểm tra mép ảnh</h3><p>Trước khi bấm, đưa mắt chạy một vòng quanh bốn mép khung:</p><ul><li>Có vật thể bị cắt nửa vời (nửa cái xe, góc bảng hiệu) kéo mắt ra ngoài không?</li><li>Có vùng sáng hoặc màu chói ở mép không? Mắt sẽ trượt ra đó.</li><li>Người bị cắt ở khớp (cổ tay, đầu gối, mắt cá) trông như bị "cụt". Cắt ở giữa cánh tay, giữa đùi thì tự nhiên hơn.</li><li>Có cột điện, cây "mọc" ra từ đầu người không? Bước sang một bước là sửa được.</li><li>Đường chân trời có nghiêng không cố ý không?</li></ul>
+<h3>Loại bỏ xao nhãng</h3><p>Thứ tự ưu tiên: <b>dời đồ vật</b> → <b>đổi góc chụp</b> → <b>bước lại gần hoặc đổi tiêu cự</b> → <b>làm mờ bằng khẩu độ lớn</b> → cuối cùng mới là xóa ở hậu kỳ. Sửa lúc chụp nhanh hơn và sạch hơn sửa sau.</p>
+<div class="case"><b>Ví dụ:</b> chụp chân dung bạn ở hồ Tây, ảnh đầu tiên bị một biển quảng cáo đỏ ở góc phải. Bước sang trái hai bước để cây che biển, hạ máy thấp để mặt nước làm nền, đặt mắt người ở đường một phần ba trên. Vẫn chỗ đó, ảnh sạch hơn hẳn.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Bật lưới một phần ba trên máy hoặc điện thoại. Chụp 5 ảnh đặt chủ thể ở giao điểm, 5 ảnh đặt chính giữa đối xứng. So cảm giác.</li><li>Tìm 3 đường dẫn trong khu bạn sống và chụp chúng dẫn vào một chủ thể.</li><li>Chụp 10 ảnh, trước mỗi lần bấm "quét mép" một vòng. Đếm số lần bạn phải đổi khung.</li></ol>
+</section>
+
+<section class="lesson" id="bai-3" data-t="Góc nhìn và phối cảnh">
+<h2>Bài 3. Góc nhìn và phối cảnh</h2><p class="goal">Di chuyển chân và đổi độ cao máy để thay đổi quan hệ giữa chủ thể và hậu cảnh.</p>
+<h3>Độ cao của máy</h3><div class="tw"><table><tr><th>Độ cao</th><th>Hiệu quả</th><th>Hợp với</th></tr><tr><td>Ngang mắt chủ thể</td><td>Tự nhiên, ngang hàng, gần gũi</td><td>Chân dung, ảnh đời thường. Với trẻ em và thú cưng phải ngồi xuống ngang tầm chúng</td></tr><tr><td>Từ trên cao</td><td>Chủ thể nhỏ, thấy được bố cục mặt đất, hình khối</td><td>Món ăn bày trên bàn (flat lay), đám đông, cảnh phố từ tầng cao</td></tr><tr><td>Từ dưới thấp</td><td>Chủ thể to, mạnh mẽ; nền thường là trời, sạch hơn</td><td>Kiến trúc, người tạo dáng mạnh, loại bỏ nền rối</td></tr><tr><td>Sát mặt đất</td><td>Góc lạ, tiền cảnh lớn (cỏ, nước, gạch)</td><td>Phố cổ, vũng nước phản chiếu, thú cưng</td></tr></table></div>
+<h3>Khoảng cách quyết định phối cảnh</h3><ul><li><b>Đứng gần:</b> vật gần to vượt trội so với vật xa; chiều sâu bị kéo giãn. Mặt người chụp quá gần bằng ống rộng sẽ bị to mũi.</li><li><b>Đứng xa (và dùng ống dài để giữ cỡ):</b> các lớp xa gần trông như sát vào nhau; hậu cảnh to và gần chủ thể hơn.</li><li>Tiêu cự chỉ cắt khung; <b>phối cảnh do vị trí đứng</b> quyết định. Muốn đổi quan hệ giữa người và nền thì phải di chuyển, không chỉ xoay vòng zoom.</li></ul>
+<h3>Di chuyển để dựng quan hệ người – nền</h3><ul><li><b>Sang ngang một bước:</b> đổi thứ nằm ngay sau đầu chủ thể.</li><li><b>Tiến lại gần chủ thể, giữ nền:</b> chủ thể to ra, nền giữ cỡ; nền ít quan trọng hơn.</li><li><b>Lùi xa và zoom vào:</b> nền như được kéo lại gần, ví dụ cho mặt trời lặn to sau lưng người.</li><li><b>Hạ máy:</b> nền chuyển từ mặt đất rối sang trời; <b>nâng máy:</b> nền thành mặt đường, sàn nhà đơn sắc.</li></ul>
+<h3>Đừng dừng ở tấm đầu tiên</h3><p>Tấm đầu tiên thường là góc ai đi qua cũng thấy. Với mỗi chủ thể, thử ít nhất: một ảnh rộng, một ảnh vừa, một ảnh chi tiết, một góc cao, một góc thấp, và một góc từ phía sau hoặc bên cạnh.</p>
+<div class="case"><b>Ví dụ:</b> chụp Tháp Rùa. Từ bờ hồ ngang mắt: ảnh bưu thiếp quen thuộc. Ngồi xuống sát mặt nước: tháp phản chiếu, lá vàng trên mặt hồ làm tiền cảnh. Lùi lên phía đường Đinh Tiên Hoàng và dùng ống dài: tháp nằm giữa các lớp cây, hàng người đi bộ nén lại phía trước. Ba ảnh, ba câu chuyện khác nhau.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chọn một đồ vật bình thường (chiếc xe đạp, cái ghế), chụp 20 ảnh không trùng góc.</li><li>Chụp chân dung một người bằng cùng cỡ khung (từ ngực trở lên) ở khoảng cách 0,5m (ống rộng) và 4m (ống dài). So khuôn mặt và nền.</li><li>Đứng yên một chỗ và chỉ được thay đổi độ cao máy. Tìm 3 bố cục khác nhau.</li></ol>
+</section>
+
+<section class="lesson" id="bai-4" data-t="Ánh sáng">
+<h2>Bài 4. Ánh sáng</h2><p class="goal">Đọc được vùng sáng tối trên chủ thể và chỉnh bóng bằng cách xoay người, đổi chỗ hoặc dùng tấm hắt.</p>
+<h3>Bốn đặc tính</h3><div class="tw"><table><tr><th>Đặc tính</th><th>Nhận biết</th><th>Điều khiển</th></tr><tr><td>Hướng</td><td>Bóng đổ về phía nào?</td><td>Xoay chủ thể, xoay mình, đổi giờ chụp</td></tr><tr><td>Cứng / mềm</td><td>Mép bóng sắc hay chuyển dần?</td><td>Nguồn càng to và gần thì càng mềm: đưa người vào bóng râm cạnh vùng sáng, đứng cạnh cửa sổ, dùng vải tản</td></tr><tr><td>Tương phản</td><td>Bên tối tối hơn bên sáng bao nhiêu?</td><td>Tấm hắt mở bóng; vật đen chắn sáng làm sâu bóng</td></tr><tr><td>Nhiệt độ màu</td><td>Ánh sáng vàng ấm hay xanh lạnh?</td><td>Chọn giờ, chọn nguồn, chỉnh cân bằng trắng (bài 9)</td></tr></table></div>
+<h3>Hướng sáng và cảm giác</h3><ul><li><b>Sáng trước mặt (thuận sáng):</b> rõ chi tiết, màu tươi, nhưng phẳng, ít khối; người dễ nheo mắt.</li><li><b>Sáng bên (45°–90°):</b> rõ khối, rõ chất liệu (vải, gỗ, da), có kịch tính.</li><li><b>Ngược sáng:</b> viền sáng quanh tóc, vật trong suốt phát sáng (lá, hơi nước, khói); mặt chủ thể tối, cần phơi sáng cho mặt hoặc hắt sáng lại.</li><li><b>Sáng đỉnh (trưa nắng):</b> bóng đen dưới hốc mắt, mũi, cằm. Tránh hoặc tìm bóng râm.</li></ul>
+<h3>Các kiểu sáng chân dung</h3><div class="tw"><table><tr><th>Kiểu</th><th>Vị trí nguồn</th><th>Dấu hiệu trên mặt</th></tr><tr><td>Butterfly (bướm)</td><td>Trước mặt, cao hơn mặt</td><td>Bóng nhỏ hình cánh bướm dưới mũi; đẹp cho chân dung nữ, mỹ phẩm</td></tr><tr><td>Loop</td><td>Lệch 30–45°, cao hơn mặt</td><td>Bóng mũi nhỏ hướng xuống má; dễ dùng, hợp nhiều khuôn mặt</td></tr><tr><td>Rembrandt</td><td>Lệch khoảng 45°, cao</td><td>Tam giác sáng nhỏ trên má phía tối</td></tr><tr><td>Split</td><td>Ngang 90°</td><td>Nửa mặt sáng, nửa tối; mạnh, bí ẩn</td></tr></table></div><p>Luôn tìm <b>đốm sáng trong mắt (catchlight)</b>: một chấm phản chiếu nguồn sáng làm mắt "sống". Mắt không có catchlight trông vô hồn.</p>
+<h3>Ánh sáng tự nhiên trong ngày</h3><ul><li><b>Giờ vàng</b> (khoảng một giờ sau bình minh, trước hoàng hôn): ấm, thấp, mềm, bóng dài.</li><li><b>Giờ xanh</b> (ngay sau hoàng hôn): trời xanh dịu, đèn phố bắt đầu sáng. Ngắn, cần chân máy.</li><li><b>Trời âm u:</b> như một softbox khổng lồ, đẹp cho chân dung và hoa, nhưng trời trắng nên tránh đưa vào khung.</li><li><b>Cửa sổ:</b> nguồn sáng mềm có hướng, có sẵn trong mọi nhà.</li></ul>
+<h3>Điều chỉnh bóng không cần đèn</h3><ol><li><b>Xoay chủ thể</b> từng chút một và quan sát bóng mũi, bóng cằm thay đổi.</li><li><b>Đổi chỗ:</b> ra mép bóng râm, nơi ánh sáng phản từ mặt đất hoặc tường sáng hắt vào.</li><li><b>Tấm hắt:</b> trắng (mềm, trung tính), bạc (mạnh), vàng (ấm). Tờ giấy A3, cái áo trắng, tường trắng đều là tấm hắt.</li><li><b>Chắn sáng:</b> vật tối ở một bên làm bóng sâu hơn, mặt có khối hơn.</li></ol>
+<div class="case"><b>Tình huống:</b> chụp chân dung lúc 11h trưa, mắt người mẫu chìm trong bóng đen. Chuyển vào hiên nhà, người mẫu đứng cách mép hiên một bước nhìn ra sân nắng. Sân gạch sáng hắt ánh sáng mềm vào mặt từ phía trước và hơi thấp; mắt có catchlight rõ, bóng mềm. Không cần thiết bị gì.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Đặt một quả cam cạnh cửa sổ, xoay đĩa 8 nấc (45° mỗi nấc), chụp mỗi nấc một ảnh. Ghi nấc nào cho khối đẹp nhất.</li><li>Chụp chân dung cạnh cửa sổ ba bản: không tấm hắt, hắt bằng giấy trắng, chắn bằng áo đen.</li><li>Chụp cùng một cảnh lúc 7h, 12h và 17h.</li></ol>
+</section>
+
+<section class="lesson" id="bai-5" data-t="Màu sắc">
+<h2>Bài 5. Màu sắc</h2><p class="goal">Phối màu trang phục, đạo cụ và bối cảnh để chủ thể nổi bật và cả bộ ảnh có sắc thái nhất quán.</p>
+<h3>Ba thuộc tính của màu</h3><div class="tw"><table><tr><th>Thuộc tính</th><th>Nghĩa</th><th>Ví dụ</th></tr><tr><td>Sắc độ (hue)</td><td>Màu gì trên vòng màu</td><td>Đỏ, cam, xanh lá</td></tr><tr><td>Độ bão hòa (saturation)</td><td>Đậm hay nhạt, rực hay xám</td><td>Đỏ cờ so với hồng phấn</td></tr><tr><td>Độ sáng (lightness)</td><td>Gần trắng hay gần đen</td><td>Vàng chanh so với vàng đất</td></tr></table></div><p>Chủ thể nổi bật khi khác nền ở <b>ít nhất một</b> trong ba thuộc tính. Áo đỏ trên tường đỏ vẫn nổi được nếu áo sáng hơn nhiều; áo xám trên nền xám cùng độ sáng thì chìm.</p>
+<h3>Phối màu theo vòng màu</h3><figure class="fig"><svg viewBox="0 0 520 220" role="img" aria-label="Vòng màu 12 sắc"><g transform="translate(130 110)" id="wheel"></g><text x="270" y="50">Bổ túc: hai màu đối diện</text><text x="270" y="72">(cam và xanh dương)</text><text x="270" y="110">Tương đồng: ba màu cạnh nhau</text><text x="270" y="132">(vàng, cam, đỏ)</text><text x="270" y="170">Bộ ba: ba màu cách đều</text></svg><figcaption>Vòng màu 12 sắc. Màu ấm ở nửa vàng – đỏ, màu lạnh ở nửa xanh lá – tím.</figcaption></figure><div class="tw"><table><tr><th>Kiểu phối</th><th>Cảm giác</th><th>Lưu ý</th></tr><tr><td>Bổ túc (đối diện)</td><td>Tương phản, nổi bật, sống động</td><td>Để một màu chiếm ưu thế, màu kia làm điểm nhấn</td></tr><tr><td>Tương đồng (cạnh nhau)</td><td>Êm, hài hòa, dễ chịu</td><td>Cần tương phản sáng tối để không bị nhạt</td></tr><tr><td>Đơn sắc</td><td>Tối giản, có chủ đích</td><td>Dựa hoàn toàn vào sáng tối và chất liệu</td></tr><tr><td>Bộ ba</td><td>Vui, nhiều năng lượng</td><td>Dễ rối; giảm bão hòa hai màu phụ</td></tr></table></div><p>Quy tắc gợi ý <b>60–30–10</b> mượn từ thiết kế nội thất: khoảng 60% màu chủ đạo, 30% màu phụ, 10% màu nhấn.</p>
+<h3>Ấm, lạnh và cảm xúc</h3><ul><li><b>Ấm</b> (vàng, cam, đỏ): gần gũi, năng lượng, hoài niệm. Có xu hướng "tiến" lên phía trước.</li><li><b>Lạnh</b> (xanh, tím): yên tĩnh, xa cách, buồn, sạch sẽ. Có xu hướng "lùi" ra sau.</li><li>Chủ thể ấm trên nền lạnh là cách tách lớp rất hiệu quả, nhất là da người trên nền xanh.</li><li>Độ bão hòa thấp gợi hoài niệm, trầm lặng; bão hòa cao gợi vui tươi, quảng cáo.</li></ul>
+<h3>Phối màu khi chuẩn bị buổi chụp</h3><ul><li>Hỏi trước bối cảnh rồi mới chọn trang phục: phố cổ tường vàng hợp áo xanh dương, xanh rêu, trắng kem; ruộng lúa xanh hợp áo trắng, đỏ, vàng.</li><li>Tránh logo lớn, chữ in trên áo (kéo mắt), và họa tiết sọc nhỏ (gây nhiễu răng cưa).</li><li>Ảnh nhóm: chọn cùng một bảng 3–4 màu cho cả nhóm thay vì mặc giống hệt nhau.</li><li>Một bộ ảnh nên có một "giọng màu" chung, để khi xếp cạnh nhau trông như cùng một câu chuyện.</li></ul>
+<div class="case"><b>Ví dụ:</b> chụp áo dài ở phố Phùng Hưng, tường vàng loang lổ. Áo dài vàng sẽ chìm vào tường; chọn áo dài xanh cổ vịt (gần bổ túc với vàng cam), thêm một bó hoa cúc vàng nhỏ làm màu nhấn nối người với nền. Cả bộ chỉ dùng ba màu: vàng tường, xanh áo, trắng kem.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Đi một vòng phố, chụp 10 ảnh mà mỗi ảnh có một cặp màu bổ túc.</li><li>Chụp một bộ 6 ảnh chỉ trong một gam màu (ví dụ chỉ xanh, hoặc chỉ vàng nâu).</li><li>Chụp cùng một người mặc hai áo khác màu trên cùng một nền, so mức độ nổi bật.</li></ol>
+</section>
+
+<!-- ================= CHẶNG 2: KỸ THUẬT CHỤP ẢNH ================= -->
+
+<section class="lesson" id="bai-6" data-t="Phơi sáng">
+<h2>Bài 6. Phơi sáng</h2><p class="goal">Chọn khẩu độ, tốc độ màn trập và ISO theo chủ thể, không chỉ theo độ sáng.</p>
+<h3>Tam giác phơi sáng</h3><div class="tw"><table><tr><th>Thông số</th><th>Tăng sáng bằng</th><th>Cái giá / hiệu ứng phụ</th></tr><tr><td>Khẩu độ (f)</td><td>Số f nhỏ hơn: f/8 → f/4</td><td>Độ sâu trường ảnh mỏng hơn, nền mờ hơn</td></tr><tr><td>Tốc độ màn trập</td><td>Mở lâu hơn: 1/500 → 1/125</td><td>Chủ thể chuyển động và tay rung dễ bị nhòe</td></tr><tr><td>ISO</td><td>Số lớn hơn: 100 → 400</td><td>Nhiễu nhiều hơn, dải tương phản ghi được hẹp hơn</td></tr></table></div><p>Ba thông số đo bằng cùng một đơn vị: <b>stop</b> (gấp đôi hoặc một nửa lượng sáng). Mở khẩu thêm 1 stop và tăng tốc độ thêm 1 stop thì ảnh sáng như cũ nhưng hiệu ứng khác. Dãy f chuẩn: 1.4 · 2 · 2.8 · 4 · 5.6 · 8 · 11 · 16.</p>
+<h3>Chọn thông số nào trước</h3><div class="tw"><table><tr><th>Chủ thể</th><th>Ưu tiên</th><th>Gợi ý</th></tr><tr><td>Chân dung tách nền</td><td>Khẩu độ</td><td>f/1.8–f/2.8, chế độ A/Av</td></tr><tr><td>Phong cảnh nét từ gần tới xa</td><td>Khẩu độ</td><td>f/8–f/11, ISO thấp, chân máy nếu tối</td></tr><tr><td>Trẻ em, thú cưng chạy nhảy</td><td>Tốc độ</td><td>Từ 1/500 trở lên, chế độ S/Tv hoặc M + Auto ISO</td></tr><tr><td>Thể thao, chim bay</td><td>Tốc độ</td><td>1/1000–1/2000 trở lên</td></tr><tr><td>Nước chảy mượt, vệt đèn xe</td><td>Tốc độ chậm</td><td>Từ 1/2 giây đến vài giây, chân máy, có khi cần kính ND</td></tr><tr><td>Lia máy theo xe (panning)</td><td>Tốc độ chậm vừa</td><td>1/30–1/60, xoay người theo chủ thể khi bấm</td></tr></table></div>
+<h3>Giữ máy không rung</h3><p>Quy tắc kinh nghiệm: tốc độ cầm tay an toàn khoảng <b>1 / (tiêu cự × hệ số crop)</b> giây. Ống 50mm trên máy APS-C (crop 1,5) cần khoảng 1/75 giây. Chống rung trong ống hoặc thân máy cho thêm vài stop, nhưng chỉ chống rung tay, không chống nhòe của chủ thể đang chạy.</p>
+<h3>Đo sáng và chế độ chụp</h3><ul><li><b>Đo sáng đánh giá (matrix/evaluative):</b> cả khung; hợp đa số cảnh.</li><li><b>Đo trung tâm và đo điểm (spot):</b> ngược sáng hoặc sân khấu, khi chỉ quan tâm mặt người.</li><li>Máy đo sáng luôn cố đưa cảnh về "xám trung bình": cảnh tuyết, áo cưới trắng bị tối; cảnh đêm, nền đen bị sáng quá. Dùng <b>bù trừ sáng (+/−)</b> để sửa.</li><li><b>Chế độ:</b> A/Av (chọn khẩu), S/Tv (chọn tốc độ), M (tự chọn cả hai; kết hợp Auto ISO rất tiện), P (máy chọn, bạn vẫn chỉnh bù sáng được).</li></ul>
+<h3>Đọc ảnh vừa chụp</h3><ul><li>Bật <b>histogram</b> và <b>cảnh báo cháy sáng (nhấp nháy)</b> khi xem lại. Đừng tin màn hình ngoài nắng.</li><li>Vùng sáng cháy trắng thường không cứu được; vùng tối trong ảnh RAW cứu được nhiều hơn. Khi chụp RAW, phơi sáng vừa đủ sáng mà <b>không cháy vùng sáng quan trọng</b>.</li><li><b>Quy tắc Sunny 16</b> để ước khi không có máy đo: trời nắng trong, f/16, tốc độ khoảng 1/ISO.</li></ul>
+<div class="calc"><h3>Phơi sáng tương đương</h3><div class="grid"><label>Khẩu độ hiện tại f/<input id="n1" type="number" step="0.1" value="8"></label><label>Tốc độ hiện tại (vd 1/125 hoặc 2)<input id="t1" type="text" value="1/125"></label><label>ISO hiện tại<input id="i1" type="number" value="100"></label><label>Khẩu độ muốn dùng f/<input id="n2" type="number" step="0.1" value="2"></label><label>ISO muốn dùng<input id="i2" type="number" value="100"></label></div><div class="out" id="evOut"></div><p class="why">Giữ nguyên độ sáng ảnh khi đổi khẩu độ hoặc ISO. EV tính ở ISO 100.</p></div>
+<div class="calc"><h3>Tốc độ để không nhòe</h3><div class="grid"><label>Tốc độ chủ thể (km/h)<input id="mv" type="number" value="10"></label><label>Khoảng cách tới chủ thể (m)<input id="md" type="number" step="0.1" value="5"></label><label>Tiêu cự (mm)<input id="mf" type="number" value="50"></label><label>Cảm biến<select id="ms"><option value="36">Full frame</option><option value="23.5" selected>APS-C</option><option value="17.3">Micro Four Thirds</option><option value="13.2">1 inch</option><option value="9.8">Điện thoại (khoảng 1/1.3 inch)</option></select></label><label>Chiều ngang ảnh (pixel)<input id="mpx" type="number" value="6000"></label><label>Tốc độ màn trập (vd 1/250)<input id="mt" type="text" value="1/250"></label></div><div class="out" id="mbOut"></div><p class="why">Giả định chủ thể đi ngang qua khung hình và máy đứng yên. Đi bộ khoảng 5 km/h, chạy bộ 10–15 km/h, xe máy trong phố 30–40 km/h. Nhòe dưới khoảng 2 pixel thường nhìn như nét khi xem toàn ảnh.</p></div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp một vòi nước chảy ở 1/1000, 1/60, 1/4 và 1 giây (đặt máy lên bàn).</li><li>Ở chế độ A/Av, chụp cùng một bông hoa ở f/2, f/5.6 và f/16. Máy tự đổi tốc độ thế nào?</li><li>Chụp một bức tường trắng và một tấm vải đen ở chế độ tự động. Dùng bù sáng để cả hai ra đúng màu.</li></ol>
+</section>
+
+<section class="lesson" id="bai-7" data-t="Lấy nét">
+<h2>Bài 7. Lấy nét</h2><p class="goal">Đặt nét đúng chi tiết quan trọng, theo được chủ thể di chuyển, và luôn kiểm tra ở mức phóng to.</p>
+<h3>Chế độ lấy nét</h3><div class="tw"><table><tr><th>Chế độ</th><th>Tên trên máy</th><th>Dùng khi</th></tr><tr><td>Lấy nét đơn</td><td>AF-S (Nikon, Sony, Fujifilm), One Shot (Canon)</td><td>Chủ thể đứng yên: chân dung tạo dáng, phong cảnh, đồ vật. Máy khóa nét khi bấm nửa nút</td></tr><tr><td>Lấy nét liên tục</td><td>AF-C, AI Servo / Servo AF</td><td>Chủ thể di chuyển: trẻ em, thể thao, thú cưng, người đi về phía máy. Máy liên tục chỉnh nét khi giữ nút</td></tr><tr><td>Lấy nét tay</td><td>MF</td><td>Macro, chụp đêm, chụp qua kính, khi máy cứ nhảy nét sai chỗ</td></tr></table></div>
+<h3>Vùng và điểm lấy nét</h3><ul><li><b>Một điểm:</b> bạn chọn chính xác nơi nét. Chính xác nhất cho chủ thể đứng yên.</li><li><b>Vùng / khu vực:</b> máy chọn trong một vùng nhỏ; hợp chủ thể chuyển động khó đoán.</li><li><b>Bám theo (tracking) và nhận diện mắt, mặt, động vật, xe:</b> máy đời mới làm rất tốt; hãy bật và kiểm tra máy đang nhận đúng người.</li><li><b>Lấy nét bằng nút sau (back-button focus):</b> tách lấy nét khỏi nút chụp. Giữ nút sau để theo nét, nhả ra để khóa; dễ chuyển giữa đơn và liên tục mà không phải đổi chế độ.</li></ul>
+<h3>Nét đặt ở đâu</h3><ul><li><b>Chân dung:</b> mắt gần máy hơn. Nếu mắt mờ mà tai nét, ảnh gần như hỏng.</li><li><b>Nhóm người:</b> khẩu đủ khép để cả hàng nét; nếu không, để mọi người đứng trên cùng một mặt phẳng song song với máy.</li><li><b>Đồ vật, món ăn:</b> phần chi tiết đẹp nhất hoặc phần gần mắt người xem nhất.</li><li><b>Phong cảnh:</b> khoảng một phần ba sâu vào cảnh, hoặc dùng khoảng cách siêu tiêu (bài 8).</li></ul>
+<h3>Lỗi nét hay gặp</h3><div class="tw"><table><tr><th>Lỗi</th><th>Nguyên nhân</th><th>Cách sửa</th></tr><tr><td>Nét vào nền, mặt mờ</td><td>Máy chọn vùng tương phản cao hơn</td><td>Dùng một điểm hoặc nhận diện mắt</td></tr><tr><td>Lấy nét rồi đổi khung, mắt bị mờ</td><td>Ở khẩu lớn, xoay máy làm mặt phẳng nét lệch</td><td>Dời điểm nét tới mắt thay vì lấy nét giữa rồi xoay</td></tr><tr><td>Cả ảnh mềm</td><td>Rung tay, chủ thể chuyển động (không phải lỗi nét)</td><td>Tăng tốc độ màn trập</td></tr><tr><td>Người chạy về phía máy bị mờ</td><td>Dùng lấy nét đơn</td><td>Chuyển AF-C, chụp liên tiếp</td></tr></table></div>
+<h3>Theo nét khi chủ thể di chuyển</h3><ol><li>Chuyển AF-C, bật nhận diện, chọn vùng phù hợp.</li><li>Bắt nét <b>sớm</b>, trước khi khoảnh khắc đến, để máy kịp "khóa" vào chủ thể.</li><li>Chụp liên tiếp từng cụm ngắn (burst), không giữ nút quá lâu làm đầy bộ đệm.</li><li>Với chủ thể đi qua một điểm biết trước (vạch đích, cửa), có thể lấy nét sẵn vào điểm đó (lấy nét bẫy).</li></ol>
+<h3>Kiểm tra ở mức phóng to</h3><p>Màn hình máy ảnh nhỏ làm mọi ảnh trông nét. Sau những tấm quan trọng, phóng to 100% vào mắt để kiểm tra. Nhiều máy có nút phóng to nhanh đến đúng điểm lấy nét.</p>
+<div class="case"><b>Tình huống:</b> chụp bé 3 tuổi chạy trong công viên, 30 ảnh thì chỉ 5 ảnh nét. Chuyển từ AF-S sang AF-C, bật nhận diện mắt, tăng tốc độ lên 1/1000 với Auto ISO, hạ máy ngang tầm bé và chụp cụm 3–5 tấm. Lần sau 30 ảnh có hơn 20 ảnh nét.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp chân dung ở f/1.8 hoặc khẩu lớn nhất bạn có, lấy nét lần lượt vào mắt, mũi, tai. Phóng to so sánh.</li><li>Nhờ một người đi về phía bạn, chụp bằng AF-S rồi AF-C. Đếm số ảnh nét.</li><li>Cài lấy nét bằng nút sau và dùng trong một tuần.</li></ol>
+</section>
+
+<section class="lesson" id="bai-8" data-t="Tiêu cự và độ sâu trường ảnh">
+<h2>Bài 8. Tiêu cự và độ sâu trường ảnh</h2><p class="goal">Chọn góc rộng hay góc hẹp theo ý đồ; điều khiển độ tách nền bằng khẩu độ và khoảng cách.</p>
+<h3>Tiêu cự và trường nhìn (trên full frame)</h3><div class="tw"><table><tr><th>Tiêu cự</th><th>Trường nhìn</th><th>Hợp với</th></tr><tr><td>14–24mm (siêu rộng)</td><td>Rất rộng, phóng đại tiền cảnh</td><td>Kiến trúc, nội thất, phong cảnh có tiền cảnh mạnh</td></tr><tr><td>24–35mm (rộng)</td><td>Lấy nhiều bối cảnh</td><td>Đường phố, ảnh đời thường kể chuyện, nhóm người trong không gian</td></tr><tr><td>50mm (tiêu chuẩn)</td><td>Gần cách mắt nhìn tập trung</td><td>Đa dụng, chân dung nửa người, đồ vật</td></tr><tr><td>85–135mm (tele ngắn)</td><td>Hẹp, đơn giản hóa nền</td><td>Chân dung đẹp, nền mờ</td></tr><tr><td>200mm trở lên (tele)</td><td>Rất hẹp</td><td>Thể thao, động vật, chi tiết xa, nén các lớp cảnh</td></tr></table></div><p>Máy cảm biến nhỏ hơn full frame có <b>hệ số crop</b>: ống 35mm trên APS-C (crop 1,5) cho khung giống khoảng 52mm full frame. Điện thoại thường ghi sẵn "tiêu cự tương đương" (24mm, 77mm…).</p>
+<h3>Góc rộng để kể, góc hẹp để chọn lọc</h3><ul><li><b>Góc rộng:</b> đưa thêm bối cảnh, tạo chiều sâu, đặt người vào môi trường. Đi sát chủ thể thì hiệu quả, đứng xa thì ảnh dễ trống và rối.</li><li><b>Góc hẹp:</b> chỉ lấy một lát cắt nhỏ của nền, dễ có nền sạch; người xem tập trung vào chủ thể.</li><li>Mép ảnh góc rộng kéo giãn: không đặt mặt người ở góc ảnh rộng.</li></ul>
+<h3>Độ sâu trường ảnh (DOF)</h3><p>Là vùng trước và sau điểm nét vẫn trông nét. Bốn yếu tố làm DOF <b>mỏng</b> hơn (nền mờ hơn):</p><ol><li><b>Khẩu độ lớn</b> (số f nhỏ).</li><li><b>Chủ thể gần máy hơn.</b></li><li><b>Tiêu cự dài hơn</b> (ở cùng khoảng cách).</li><li><b>Nền ở xa chủ thể.</b> Yếu tố hay bị quên: cho người mẫu bước xa khỏi tường 3–4m, nền mờ hẳn đi mà không cần ống đắt.</li></ol><p>Ở cùng khung hình và cùng khẩu độ, cảm biến lớn cho nền mờ hơn. Điện thoại dùng chế độ chân dung để giả lập nền mờ bằng phần mềm; hay sai ở mép tóc, kính.</p>
+<h3>Khoảng cách siêu tiêu (hyperfocal)</h3><p>Lấy nét ở khoảng cách này thì mọi thứ từ khoảng một nửa khoảng cách đó đến vô cực đều nét chấp nhận được. Hữu ích cho phong cảnh và ảnh đường phố "chụp nhanh không cần lấy nét".</p>
+<div class="calc"><h3>Máy tính độ sâu trường ảnh</h3><div class="grid"><label>Cảm biến<select id="sen"><option value="36,24">Full frame</option><option value="23.5,15.6" selected>APS-C</option><option value="17.3,13">Micro Four Thirds</option><option value="13.2,8.8">1 inch</option><option value="9.8,7.4">Điện thoại (khoảng 1/1.3 inch)</option></select></label><label>Tiêu cự thật (mm)<input id="fl" type="number" step="0.1" value="35"></label><label>Khẩu độ f/<input id="fn" type="number" step="0.1" value="2"></label><label>Khoảng cách lấy nét (m)<input id="dist" type="number" step="0.1" value="2"></label></div><div class="out" id="dofOut"></div><p class="why">Vòng nhòe cho phép lấy bằng đường chéo cảm biến ÷ 1500. In lớn hoặc cắt cúp nhiều cần độ nét khắt khe hơn. Điện thoại: nhập tiêu cự thật (thường 5–9mm), không phải tiêu cự tương đương.</p></div>
+<div class="case"><b>Ví dụ:</b> chân dung ở quán cà phê có nền rối. Cách 1: ống 85mm f/1.8, đứng 3m, người ngồi cách tường 4m: nền thành mảng màu. Cách 2 nếu chỉ có ống kit 18–55mm: zoom lên 55mm, mở f/5.6, đứng gần hơn để lấy nửa người, cho người ngồi ở bàn xa tường nhất. Nền vẫn mờ đủ để tách.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp một người ở cùng khung nửa người bằng 24mm và 85mm (đổi khoảng cách). So nền.</li><li>Giữ nguyên máy và khẩu, chụp người đứng sát tường, cách tường 1m, cách 4m.</li><li>Chụp một cảnh phong cảnh có tiền cảnh: lấy nét ở vô cực rồi lấy nét ở khoảng cách siêu tiêu. So độ nét tiền cảnh.</li></ol>
+</section>
+
+<section class="lesson" id="bai-9" data-t="Cân bằng trắng và định dạng ảnh">
+<h2>Bài 9. Cân bằng trắng và định dạng ảnh</h2><p class="goal">Giữ màu đúng và nhất quán trong một bộ ảnh; chọn RAW hay JPEG theo nhu cầu hậu kỳ.</p>
+<h3>Vì sao ảnh bị ám màu</h3><p>Mắt người tự thích nghi nên tờ giấy trắng dưới đèn vàng vẫn "trắng". Cảm biến thì ghi đúng như ánh sáng: vàng cam dưới đèn sợi đốt, xanh dưới bóng râm, xanh lá dưới một số đèn huỳnh quang. Cân bằng trắng (WB) bù lại để vật trắng ra trắng.</p><div class="tw"><table><tr><th>Ánh sáng</th><th>Khoảng Kelvin</th><th>Ám màu nếu không bù</th></tr><tr><td>Nến</td><td>khoảng 1.800–2.000K</td><td>Cam đỏ đậm</td></tr><tr><td>Bóng sợi đốt, đèn vàng</td><td>khoảng 2.700–3.200K</td><td>Vàng cam</td></tr><tr><td>Nắng giờ vàng</td><td>khoảng 3.000–4.000K</td><td>Vàng ấm (thường nên giữ lại một phần)</td></tr><tr><td>Nắng trưa, flash</td><td>khoảng 5.000–5.600K</td><td>Gần trung tính</td></tr><tr><td>Trời âm u</td><td>khoảng 6.500–7.500K</td><td>Xanh nhẹ</td></tr><tr><td>Bóng râm trời trong</td><td>khoảng 7.500–9.000K trở lên</td><td>Xanh rõ</td></tr></table></div>
+<h3>Cách đặt cân bằng trắng</h3><ul><li><b>Auto WB:</b> tốt trong đa số cảnh, nhưng có thể đổi giữa các tấm khi bố cục đổi màu, làm bộ ảnh không đều.</li><li><b>Chế độ có sẵn:</b> nắng, râm, mây, đèn vàng, huỳnh quang, flash.</li><li><b>Kelvin:</b> nhập số trực tiếp; giữ cố định cả buổi chụp trong cùng ánh sáng để màu nhất quán.</li><li><b>Thẻ xám / WB tùy chỉnh:</b> chụp một thẻ xám dưới đúng ánh sáng đó; chính xác nhất cho ảnh sản phẩm.</li><li><b>Ánh sáng hỗn hợp</b> (cửa sổ xanh và đèn vàng trên cùng mặt): khó chỉnh. Tắt bớt một nguồn, hoặc để chủ thể chỉ nhận một nguồn.</li><li>Không phải lúc nào cũng phải "trung tính": giữ chút ấm của hoàng hôn, chút xanh của sáng sớm nếu đó là cảm giác bạn muốn.</li></ul>
+<h3>RAW, JPEG hay HEIF</h3><div class="tw"><table><tr><th></th><th>RAW</th><th>JPEG</th><th>HEIF / HEIC</th></tr><tr><td>Bản chất</td><td>Dữ liệu cảm biến chưa xử lý</td><td>Ảnh đã xử lý, nén mất dữ liệu</td><td>Ảnh đã xử lý, nén hiệu quả hơn JPEG</td></tr><tr><td>Độ sâu màu</td><td>Thường 12–14 bit (4.096–16.384 mức mỗi kênh)</td><td>8 bit (256 mức mỗi kênh)</td><td>Thường 8 hoặc 10 bit</td></tr><tr><td>Đổi cân bằng trắng sau</td><td>Tự do, không mất chất lượng</td><td>Được, nhưng dễ vỡ màu</td><td>Hạn chế</td></tr><tr><td>Cứu vùng sáng, tối</td><td>Nhiều dư địa</td><td>Ít; dễ bệt, nhiễu, sọc màu</td><td>Trung bình</td></tr><tr><td>Dung lượng</td><td>Lớn (khoảng 20–60 MB mỗi ảnh tùy máy)</td><td>Nhỏ</td><td>Nhỏ hơn JPEG</td></tr><tr><td>Dùng ngay</td><td>Không, cần phần mềm xử lý</td><td>Có</td><td>Có, nhưng một số nơi chưa hỗ trợ</td></tr></table></div><ul><li><b>Chọn RAW</b> khi: ánh sáng khó (ngược sáng, đêm, hỗn hợp), ảnh quan trọng (cưới, sản phẩm, chân dung), bạn sẽ chỉnh sửa.</li><li><b>Chọn JPEG</b> khi: cần gửi ngay, chụp số lượng rất lớn, ánh sáng dễ, màu của máy đã như ý.</li><li><b>RAW + JPEG:</b> vừa có ảnh dùng ngay, vừa có file gốc để chỉnh; tốn thẻ nhớ gấp đôi.</li><li>Điện thoại: nhiều máy có ProRAW, Expert RAW hoặc DNG; ảnh nặng hơn nhưng giữ dư địa chỉnh.</li></ul>
+<h3>Màu nhất quán trong cả bộ</h3><ul><li>Đặt WB cố định theo Kelvin khi ánh sáng không đổi.</li><li>Chụp một tấm thẻ xám hoặc tờ giấy trắng ở đầu mỗi bối cảnh để hậu kỳ dùng làm mốc.</li><li>Khi chỉnh RAW, đồng bộ cân bằng trắng cho tất cả ảnh cùng ánh sáng (bài 14).</li></ul>
+<div class="case"><b>Tình huống:</b> chụp một tiệc sinh nhật bằng JPEG, Auto WB. Ảnh gần bánh kem (nến, đèn vàng) cam đậm, ảnh gần cửa sổ lại xanh; ghép album trông như hai buổi tiệc. Lần sau: chụp RAW, đặt WB 3.400K cố định cho khu vực đèn vàng, kéo rèm để ánh sáng ngoài cửa không lẫn vào mặt khách.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp cùng một tờ giấy trắng dưới đèn vàng với 4 chế độ WB: Auto, Đèn vàng, Nắng, Kelvin 3.000K.</li><li>Chụp RAW + JPEG một cảnh ngược sáng. Thử kéo vùng tối lên 3 stop trên cả hai file và so.</li><li>Chụp một bộ 10 ảnh trong nhà bằng WB Kelvin cố định. Xếp cạnh nhau kiểm tra độ đều màu.</li></ol>
+</section>
+
+<section class="lesson" id="bai-10" data-t="Làm việc với chủ thể">
+<h2>Bài 10. Làm việc với chủ thể</h2><p class="goal">Hướng dẫn dáng bằng chỉ dẫn cụ thể, bắt khoảnh khắc tự nhiên, sắp đặt đồ vật làm nổi hình dáng và chất liệu.</p>
+<h3>Tạo dáng: chỉ dẫn cụ thể thay vì "tự nhiên đi"</h3><div class="tw"><table><tr><th>Chỉ dẫn mơ hồ</th><th>Chỉ dẫn cụ thể</th></tr><tr><td>"Đứng thoải mái"</td><td>"Dồn trọng lượng sang chân sau, chân trước hơi khuỵu gối"</td></tr><tr><td>"Đừng cứng thế"</td><td>"Xoay vai khỏi máy một chút, quay mặt lại nhìn mình"</td></tr><tr><td>"Cằm đẹp hơn"</td><td>"Đưa cằm ra phía trước rồi hạ xuống một chút", giúp rõ đường hàm, bớt nọng cằm</td></tr><tr><td>"Tay làm gì đó đi"</td><td>"Vén tóc sau tai", "cầm quai túi", "đặt tay lên lan can"</td></tr><tr><td>"Cười đi"</td><td>Kể chuyện, hỏi về điều họ thích, đùa với họ; nụ cười thật đến từ cảm xúc</td></tr></table></div>
+<h3>Nguyên tắc dáng cơ bản</h3><ul><li><b>Khớp gập nhẹ:</b> khuỷu tay, cổ tay, đầu gối hơi cong trông tự nhiên hơn thẳng đơ.</li><li><b>Tạo khoảng hở</b> giữa tay và người để eo, cánh tay không bị "dính" thành mảng to.</li><li><b>Bộ phận gần máy trông to hơn:</b> chìa bàn tay, bàn chân về phía máy sẽ phóng to chúng.</li><li><b>Tay mềm:</b> chỉ thấy cạnh bàn tay, ngón hơi tách; tránh nắm đấm hoặc lòng bàn tay phẳng về phía máy.</li><li><b>Mắt:</b> nhìn thẳng ống kính tạo kết nối; nhìn ra ngoài khung tạo cảm giác câu chuyện. Nhìn ra ngoài thì để khoảng trống ở hướng nhìn.</li><li>Mẫu cứng người: cho họ chuyển động (đi bộ, xoay vòng, chỉnh áo) và chụp giữa các chuyển động.</li></ul>
+<h3>Làm người được chụp thoải mái</h3><ol><li>Nói chuyện trước khi giơ máy; vài ảnh đầu cho họ xem để họ yên tâm.</li><li>Khen cụ thể và thật: "góc này mắt bạn rất sáng".</li><li>Đừng im lặng nhìn màn hình quá lâu sau mỗi tấm; người được chụp sẽ lo là mình hỏng.</li><li>Làm mẫu dáng bằng chính cơ thể bạn thay vì giải thích bằng lời.</li><li>Ảnh người lạ ngoài đường: hỏi xin phép khi có thể, tôn trọng khi họ từ chối, cẩn thận với ảnh trẻ em.</li></ol>
+<h3>Khoảnh khắc tự nhiên</h3><ul><li><b>Đoán trước:</b> quan sát nhịp hành động, đứng sẵn ở chỗ khoảnh khắc sẽ xảy ra.</li><li><b>Chụp liên tiếp</b> khi biểu cảm thay đổi nhanh (cười, nói chuyện, trẻ em).</li><li><b>Kiên nhẫn:</b> người được chụp thả lỏng sau khoảng 10–15 phút quen máy. Ảnh hay thường đến muộn.</li><li><b>Khoảnh khắc giữa các dáng</b> (lúc cười vì một dáng ngớ ngẩn, lúc chỉnh tóc) thường thật nhất.</li></ul>
+<h3>Sắp đặt đồ vật (tĩnh vật, sản phẩm, món ăn)</h3><ul><li><b>Số lẻ</b> (3, 5) thường trông tự nhiên hơn số chẵn.</li><li><b>Chiều cao khác nhau và chồng lớp</b> tạo chiều sâu: vật cao ở sau, vật thấp ở trước, chồng mép lên nhau một chút.</li><li><b>Ánh sáng bên hoặc ngược sáng</b> làm nổi chất liệu: vân gỗ, vải lanh, giọt nước, hơi nóng.</li><li>Chừa <b>khoảng thở</b> giữa các vật; xếp quá kín trông bị nhồi nhét.</li><li>Đồ ăn: chụp nhanh khi còn nóng và bóng; chuẩn bị bố cục với đĩa "đứng thế" trước.</li><li>Sản phẩm: lau bụi, dấu vân tay trước khi chụp; màu sản phẩm phải đúng (bài 14).</li></ul>
+<div class="case"><b>Tình huống:</b> chụp chân dung một bác thợ sửa đồng hồ, bác ngại và nhìn chằm chằm vào máy. Thay vì bảo bác tạo dáng, xin bác cứ sửa tiếp chiếc đồng hồ đang làm, hỏi bác học nghề từ bao giờ. Mười phút sau, khi bác kể chuyện và cúi xuống chiếc kính lúp, ảnh có khuôn mặt tập trung và đôi tay đúng nghề.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Viết 10 chỉ dẫn dáng cụ thể ra giấy và dùng chúng trong một buổi chụp bạn bè.</li><li>Chụp một người trong 20 phút liên tục; so ảnh 5 phút đầu và 5 phút cuối.</li><li>Sắp đặt 3 món đồ trên bàn cạnh cửa sổ theo 5 cách khác nhau, chọn cách đẹp nhất và giải thích.</li></ol>
+</section>
+
+<!-- ================= CHẶNG 3: CHỈNH SỬA ẢNH ================= -->
+
+<section class="lesson" id="bai-11" data-t="Chọn ảnh">
+<h2>Bài 11. Chọn ảnh</h2><p class="goal">Chọn tấm tốt nhất trong các tấm gần giống nhau, và chọn một bộ ảnh xem cùng nhau thật hài hòa.</p>
+<h3>Quy trình chọn theo vòng</h3><ol><li><b>Vòng loại:</b> xem nhanh, loại ngay ảnh hỏng (nhắm mắt, mờ, sai sáng nặng, vô tình bấm). Không do dự.</li><li><b>Vòng chọn:</b> đánh dấu ảnh "có thể dùng" (cờ, 1 sao).</li><li><b>Vòng so sánh:</b> đặt các tấm gần giống cạnh nhau, giữ một tấm cho mỗi khoảnh khắc (2–3 sao).</li><li><b>Vòng cuối:</b> chọn bộ để chỉnh và giao (4–5 sao hoặc nhãn màu).</li></ol><p>Phần mềm như Lightroom, Capture One, Photo Mechanic, hay ứng dụng ảnh trên điện thoại đều có cờ, sao, nhãn màu. Chọn một hệ thống và dùng nhất quán.</p>
+<h3>So các tấm gần giống</h3><div class="tw"><table><tr><th>Tiêu chí (thứ tự ưu tiên)</th><th>Hỏi</th></tr><tr><td>1. Khoảnh khắc và biểu cảm</td><td>Tấm nào cảm xúc thật nhất, đỉnh nhất?</td></tr><tr><td>2. Bố cục</td><td>Tấm nào mép sạch, chủ thể rõ, không vật thừa chen vào?</td></tr><tr><td>3. Độ nét</td><td>Mắt có nét ở 100% không? Có rung, nhòe không?</td></tr><tr><td>4. Ánh sáng và phơi sáng</td><td>Có cháy vùng quan trọng không?</td></tr></table></div><p>Khoảnh khắc đứng đầu: một tấm hơi mềm nét nhưng biểu cảm tuyệt vời thường đáng giữ hơn tấm nét căng mà cứng đơ. Nhưng mắt mờ hẳn thì khó cứu.</p>
+<h3>Chọn một bộ ảnh</h3><ul><li><b>Nhịp:</b> xen ảnh rộng (bối cảnh), vừa (hành động), gần (chi tiết, biểu cảm).</li><li><b>Không trùng lặp:</b> hai ảnh kể cùng một điều thì giữ ảnh mạnh hơn.</li><li><b>Mở và kết:</b> ảnh đầu kéo người xem vào, ảnh cuối để lại cảm xúc.</li><li><b>Nhất quán:</b> cùng tông màu, cùng phong cách chỉnh; một ảnh lạc tông sẽ phá bộ.</li><li><b>Cặp ảnh:</b> khi đặt hai ảnh cạnh nhau (album, bài đăng nhiều ảnh), chúng nên "nói chuyện" với nhau qua màu, hướng, hình dạng.</li><li>Ít mà mạnh hơn nhiều mà loãng. Bộ 10 ảnh hay hơn bộ 40 ảnh na ná.</li></ul>
+<h3>Mẹo để chọn khách quan</h3><ul><li>Để ảnh "nguội" một hai ngày trước khi chọn vòng cuối; lúc vừa chụp ta nhớ công sức hơn là nhìn ảnh.</li><li>Xem ảnh nhỏ (thumbnail) để đánh giá bố cục và sáng tối tổng thể; ảnh mạnh vẫn mạnh khi nhỏ.</li><li>Nhờ một người khác chọn 5 tấm họ thích nhất, so với lựa chọn của bạn.</li></ul>
+<div class="case"><b>Ví dụ:</b> buổi chụp gia đình 600 ảnh. Vòng loại còn 280. Vòng chọn còn 120. So từng cụm còn 60. Vòng cuối chọn 35 ảnh giao khách, xếp theo nhịp: 3 ảnh toàn cảnh mở đầu, xen chân dung và chi tiết bàn tay, kết bằng ảnh cả nhà đi xa dần trong nắng chiều.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Lấy một buổi chụp gần nhất, chọn theo 4 vòng và ghi số ảnh còn lại sau mỗi vòng.</li><li>Chụp 10 tấm liên tiếp một người đang cười, chọn ra một và viết lý do.</li><li>Chọn 9 ảnh từ điện thoại của bạn thành một bộ có nhịp và màu nhất quán.</li></ol>
+</section>
+
+<section class="lesson" id="bai-12" data-t="Cắt cúp và chỉnh hình học">
+<h2>Bài 12. Cắt cúp và chỉnh hình học</h2><p class="goal">Căn đường chân trời, sửa đường thẳng nghiêng khi cần, và chọn tỷ lệ khung theo nơi đăng hoặc in.</p>
+<h3>Căn thẳng</h3><ul><li><b>Đường chân trời</b> (mặt nước, mặt biển) phải thẳng; lệch 1–2° là người xem cảm thấy "có gì sai". Dùng công cụ kéo thẳng (Straighten) theo một đường mà bạn biết là ngang thật.</li><li>Không có chân trời: căn theo các đường <b>dọc</b> (cột, khung cửa) ở giữa ảnh.</li><li>Nghiêng cố ý thì nghiêng rõ (vài chục độ), không lấp lửng.</li></ul>
+<h3>Sửa méo và phối cảnh</h3><ul><li><b>Hiệu chỉnh ống kính (lens profile):</b> sửa méo thùng của ống rộng, méo gối của ống tele và tối góc. Bật cho gần như mọi ảnh.</li><li><b>Đường dọc hội tụ:</b> ngửa máy chụp tòa nhà làm các cạnh dọc ngả vào nhau. Công cụ chỉnh phối cảnh (Upright, Transform) dựng thẳng lại.</li><li>Sửa hết mức có thể làm tòa nhà trông lùn và bè; thường giữ lại một chút hội tụ cho tự nhiên.</li><li>Chỉnh phối cảnh sẽ cắt mất mép ảnh; khi chụp kiến trúc hãy chừa rộng khung hơn một chút.</li></ul>
+<h3>Cắt cúp để làm mạnh ảnh</h3><ul><li>Cắt bỏ vật gây xao nhãng ở mép.</li><li>Đặt lại chủ thể theo một phần ba hoặc giữa.</li><li>Không cắt ở khớp người (bài 2).</li><li>Mỗi lần cắt là mất pixel: cắt mạnh sẽ giới hạn khổ in (bài 17). Bố cục tốt từ lúc chụp vẫn hơn.</li></ul>
+<h3>Tỷ lệ khung theo nơi đăng hoặc in</h3><div class="tw"><table><tr><th>Tỷ lệ</th><th>Ở đâu</th><th>Ghi chú</th></tr><tr><td>3:2</td><td>Gốc của đa số máy ảnh; ảnh in 10×15cm</td><td>Cân bằng, quen thuộc</td></tr><tr><td>4:3</td><td>Gốc của điện thoại, Micro Four Thirds</td><td>Gọn hơn 3:2</td></tr><tr><td>4:5</td><td>Bài đăng dọc mạng xã hội (Instagram 1080×1350); ảnh in 20×25cm</td><td>Chiếm nhiều diện tích màn hình điện thoại nhất trong lưới bài đăng</td></tr><tr><td>1:1</td><td>Ảnh đại diện, lưới vuông</td><td>Hợp bố cục đối xứng, chủ thể ở giữa</td></tr><tr><td>9:16</td><td>Story, Reels, TikTok (1080×1920)</td><td>Chừa vùng trên và dưới cho chữ giao diện</td></tr><tr><td>16:9</td><td>Màn hình, ảnh bìa, YouTube</td><td>Rộng, điện ảnh</td></tr><tr><td>1:√2 (khoảng 1:1,41)</td><td>Khổ A (A4, A3)</td><td>Gần với 3:2 nhưng không bằng; cắt khi in</td></tr></table></div><p>Nếu biết trước ảnh sẽ đăng 4:5 hay 9:16, bật khung hướng dẫn tỷ lệ trên máy lúc chụp để khỏi mất đầu, mất chân khi cắt.</p>
+<div class="case"><b>Ví dụ:</b> ảnh nhà thờ Lớn chụp từ dưới bằng 24mm, các tháp ngả vào nhau. Bật lens profile, dùng Upright dọc, giữ lại khoảng 20% độ hội tụ, kéo thẳng theo đường mái. Cắt 4:5 để đăng, chủ thể là cửa chính ở giữa, hai tháp vừa đủ khung.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Tìm 5 ảnh cũ có chân trời nghiêng, căn thẳng lại.</li><li>Chụp một tòa nhà ngửa máy, sửa phối cảnh 100% và 70%. Bản nào tự nhiên hơn?</li><li>Cắt cùng một ảnh thành 3:2, 4:5, 1:1 và 9:16. Bố cục nào hợp nhất và vì sao?</li></ol>
+</section>
+
+<section class="lesson" id="bai-13" data-t="Chỉnh sáng tổng thể">
+<h2>Bài 13. Chỉnh sáng tổng thể</h2><p class="goal">Cân phơi sáng, vùng sáng, vùng tối, độ tương phản; đọc histogram để phát hiện vùng mất chi tiết.</p>
+<h3>Đọc histogram</h3><figure class="fig"><svg viewBox="0 0 520 200" role="img" aria-label="Ba dạng histogram"><g><path class="hist" d="M20 150 C 40 150, 50 60, 70 70 S 110 140, 130 150 Z"/><rect x="20" y="150" width="140" height="2" class="ln"/><text x="90" y="175" text-anchor="middle">Thiếu sáng</text><text x="90" y="192" text-anchor="middle">dồn bên trái</text></g><g><path class="hist" d="M190 150 C 210 150, 230 80, 260 60 S 310 140, 330 150 Z"/><rect x="190" y="150" width="140" height="2" class="ln"/><text x="260" y="175" text-anchor="middle">Cân đối</text><text x="260" y="192" text-anchor="middle">trải đều, không chạm mép</text></g><g><path class="hist" d="M360 150 C 400 150, 430 120, 460 80 S 490 40, 500 20 L 500 150 Z"/><rect class="clip" x="497" y="20" width="4" height="130"/><rect x="360" y="150" width="140" height="2" class="ln"/><text x="430" y="175" text-anchor="middle">Cháy sáng</text><text x="430" y="192" text-anchor="middle">dồn và dính mép phải</text></g></svg><figcaption>Trục ngang là độ sáng từ đen (trái) tới trắng (phải); chiều cao là số pixel. Không có một histogram "đúng" cho mọi ảnh.</figcaption></figure><ul><li>Cột dựng đứng dính <b>mép phải</b>: vùng trắng mất chi tiết (cháy). Dính <b>mép trái</b>: vùng đen mất chi tiết (bệt).</li><li>Ảnh tuyết trắng, ảnh low-key đêm tối có histogram lệch là bình thường. Câu hỏi đúng là: <b>vùng quan trọng có còn chi tiết không?</b></li><li>Bật cảnh báo cháy/bệt (clipping) trong phần mềm để thấy chính xác vùng nào mất. Trong Lightroom, giữ Alt (Option) khi kéo thanh Whites hoặc Blacks.</li></ul>
+<h3>Các thanh chỉnh và thứ tự gợi ý</h3><div class="tw"><table><tr><th>Bước</th><th>Thanh</th><th>Tác dụng</th></tr><tr><td>1</td><td>Exposure (Phơi sáng)</td><td>Sáng tổng thể, ưu tiên vùng trung bình. Chỉnh để chủ thể (mặt người) đúng độ sáng</td></tr><tr><td>2</td><td>Contrast (Tương phản)</td><td>Giãn hoặc nén khoảng cách sáng – tối</td></tr><tr><td>3</td><td>Highlights (Vùng sáng)</td><td>Kéo xuống để lấy lại chi tiết trời, áo trắng</td></tr><tr><td>4</td><td>Shadows (Vùng tối)</td><td>Kéo lên để mở chi tiết trong bóng</td></tr><tr><td>5</td><td>Whites / Blacks (Điểm trắng, điểm đen)</td><td>Đặt mốc hai đầu histogram; thường kéo đến vừa chớm cảnh báo rồi lùi lại</td></tr><tr><td>6</td><td>Texture, Clarity, Dehaze</td><td>Tương phản chi tiết nhỏ, tương phản vùng giữa, xuyên sương. Dùng nhẹ tay</td></tr></table></div>
+<h3>Đường cong (Tone Curve)</h3><ul><li>Kéo một điểm trên đường cong lên là làm sáng vùng đó, xuống là làm tối.</li><li><b>Đường cong chữ S</b> nhẹ: vùng sáng sáng hơn, vùng tối tối hơn, ảnh "đậm" hơn.</li><li>Nâng điểm đen ở góc trái dưới lên: đen thành xám, tạo cảm giác "phim cũ", mềm.</li><li>Đường cong làm được mọi thứ các thanh làm, nhưng các thanh dễ kiểm soát hơn khi mới học.</li></ul>
+<h3>Lỗi hay gặp</h3><ul><li><b>Kéo Shadows lên tối đa và Highlights xuống tối đa:</b> ảnh xám phẳng, quầng sáng quanh viền (halo), trông "HDR giả".</li><li><b>Clarity cao trên chân dung:</b> da sần, nếp nhăn sâu.</li><li><b>Chỉnh trên màn hình quá sáng:</b> ảnh in hoặc xem trên máy khác bị tối. Giảm độ sáng màn hình về mức vừa phải khi chỉnh.</li></ul>
+<div class="case"><b>Ví dụ:</b> ảnh ngược sáng ở hồ, trời cháy nhẹ và mặt người tối. Exposure +0,7 cho mặt đúng sáng; Highlights −80 lấy lại mây; Shadows +30; Whites kéo đến vừa chớm cảnh báo rồi lùi; Blacks −10 cho ảnh có chân. Cuối cùng dùng mặt nạ (bài 15) làm sáng thêm riêng khuôn mặt thay vì đẩy Shadows cả ảnh.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Mở 5 ảnh, chỉ dùng 6 thanh theo đúng thứ tự trên. Ghi lại thông số mỗi ảnh.</li><li>Chỉnh cùng một ảnh bằng thanh và bằng Tone Curve, cố cho ra kết quả giống nhau.</li><li>Tìm một ảnh của bạn có histogram lệch mạnh nhưng vẫn đúng ý đồ, và giải thích vì sao.</li></ol>
+</section>
+
+<section class="lesson" id="bai-14" data-t="Chỉnh màu">
+<h2>Bài 14. Chỉnh màu</h2><p class="goal">Cân bằng trắng, xử lý ám màu, chỉnh từng nhóm màu và tạo tông chung, mà vẫn giữ đúng màu da hoặc màu sản phẩm.</p>
+<h3>Bước 1: cân bằng trắng</h3><ul><li><b>Temperature</b> (xanh ↔ vàng) và <b>Tint</b> (xanh lá ↔ hồng tím) là hai trục sửa ám màu.</li><li>Dùng công cụ ống hút chấm vào vùng lẽ ra trung tính (tường trắng, áo xám, thẻ xám). Tránh chấm vào vùng cháy sáng.</li><li>Ánh sáng huỳnh quang hay ám xanh lá: kéo Tint về phía hồng.</li><li>Với bộ ảnh cùng ánh sáng: chỉnh một ảnh, rồi <b>đồng bộ (Sync)</b> cân bằng trắng sang các ảnh còn lại.</li></ul>
+<h3>Bước 2: độ đậm màu</h3><ul><li><b>Saturation</b> tăng mọi màu đều nhau; dễ làm da đỏ, cam chói.</li><li><b>Vibrance</b> tăng các màu còn nhạt nhiều hơn và bảo vệ màu da; thường an toàn hơn.</li><li>Ảnh "đẹp" thường được tăng bão hòa ít hơn người mới nghĩ.</li></ul>
+<h3>Bước 3: từng nhóm màu (HSL / Color Mixer)</h3><div class="tw"><table><tr><th>Thanh</th><th>Làm gì</th><th>Ví dụ</th></tr><tr><td>Hue (Sắc độ)</td><td>Dịch màu sang màu kế bên</td><td>Đẩy xanh lá cây về phía vàng cho cảnh thu; đẩy xanh lá về phía xanh ngọc cho cảnh mát</td></tr><tr><td>Saturation (Bão hòa)</td><td>Đậm hoặc nhạt từng màu</td><td>Giảm bão hòa xanh lá để cỏ cây bớt chói, giảm cam để da bớt đỏ</td></tr><tr><td>Luminance (Độ sáng)</td><td>Sáng hoặc tối từng màu</td><td>Tối xanh dương để trời đậm; sáng cam để da sáng lên</td></tr></table></div>
+<h3>Bước 4: tạo tông chung (Color Grading)</h3><ul><li>Bánh xe màu cho <b>vùng tối, vùng trung bình, vùng sáng</b>: ví dụ vùng tối hơi xanh ngọc, vùng sáng hơi cam ấm, tạo tách lớp giữa da và nền.</li><li>Dùng lượng nhỏ; tông chung nên cảm thấy được hơn là nhìn thấy.</li><li><b>Preset / LUT</b> là điểm xuất phát nhanh, nhưng mỗi ảnh vẫn cần chỉnh lại sáng và cân bằng trắng sau khi áp.</li><li>Lưu tông chung thành preset của riêng bạn để cả bộ ảnh đồng nhất.</li></ul>
+<h3>Giữ màu da và màu sản phẩm</h3><ul><li><b>Màu da</b> nằm chủ yếu trong nhóm cam (và một phần đỏ, vàng). Kiểm tra da sau mỗi bước tạo tông: da xanh xám hoặc đỏ hồng quá là dấu hiệu chỉnh quá tay.</li><li>Chỉnh độ sáng da bằng Luminance của cam thay vì Exposure cả ảnh.</li><li><b>Sản phẩm</b> (quần áo bán hàng, đồ ăn, mỹ phẩm): màu phải giống thật để khách không thất vọng. Chụp kèm thẻ màu chuẩn (color checker) hoặc đặt sản phẩm thật cạnh màn hình để so.</li><li>Màn hình chưa cân chỉnh có thể lệch màu đáng kể. Nếu làm ảnh sản phẩm thường xuyên, đầu tư thiết bị cân màn hình.</li></ul>
+<div class="case"><b>Tình huống:</b> chụp áo len đỏ để bán online dưới đèn vàng của quán, áo ra màu đỏ cam. Chấm ống hút vào nhãn mác trắng để cân bằng trắng; kiểm tra lại với chiếc áo thật đặt cạnh màn hình; dùng HSL dịch Hue đỏ một chút về phía hồng cho khớp. Ghi lại thông số thành preset cho các ảnh sản phẩm chụp cùng chỗ.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp một tờ giấy trắng dưới 3 loại đèn khác nhau, cân bằng trắng cho cả ba bằng ống hút.</li><li>Chỉnh một ảnh phong cảnh chỉ bằng HSL để tạo cảm giác mùa thu.</li><li>Tạo một preset tông màu riêng, áp cho 10 ảnh rồi tinh chỉnh từng ảnh cho đều.</li></ol>
+</section>
+
+<section class="lesson" id="bai-15" data-t="Chỉnh từng vùng">
+<h2>Bài 15. Chỉnh từng vùng</h2><p class="goal">Dùng mặt nạ để làm sáng khuôn mặt, giảm độ nổi của hậu cảnh và hướng sự chú ý về chủ thể.</p>
+<h3>Các loại mặt nạ</h3><div class="tw"><table><tr><th>Loại</th><th>Cách hoạt động</th><th>Dùng cho</th></tr><tr><td>Cọ (Brush)</td><td>Tô tay lên vùng cần chỉnh</td><td>Mặt, mắt, chi tiết nhỏ</td></tr><tr><td>Chuyển sắc tuyến tính (Linear Gradient)</td><td>Hiệu ứng mạnh ở một đầu, nhạt dần</td><td>Trời, mặt đất, làm tối dần một mép ảnh</td></tr><tr><td>Chuyển sắc tròn (Radial Gradient)</td><td>Vùng elip, chuyển mềm ra ngoài</td><td>Làm sáng chủ thể, tối viền (vignette có kiểm soát)</td></tr><tr><td>Chọn tự động (AI)</td><td>Phần mềm tự nhận chủ thể, bầu trời, người, da, quần áo</td><td>Nhanh và chính xác; vẫn cần kiểm tra viền</td></tr><tr><td>Theo màu, theo độ sáng</td><td>Chọn vùng có màu hoặc độ sáng nhất định</td><td>Chỉ chỉnh lá xanh, chỉ chỉnh vùng sáng nhất</td></tr></table></div><p>Có thể cộng, trừ, giao các mặt nạ: ví dụ "chủ thể" trừ "quần áo" để chỉ còn da.</p>
+<h3>Hướng sự chú ý bằng sáng tối (dodge and burn)</h3><ul><li><b>Làm sáng (dodge)</b> chủ thể, khuôn mặt, đôi mắt: mắt người xem sẽ tới đó trước.</li><li><b>Làm tối (burn)</b> hậu cảnh, các góc, vật sáng gây xao nhãng ở mép.</li><li><b>Giảm bão hòa và độ nét</b> của hậu cảnh để nó lùi lại.</li><li>Đây chính là kỹ thuật buồng tối của nhiếp ảnh phim, giờ làm bằng phần mềm.</li></ul>
+<h3>Ví dụ các chỉnh sửa vùng hay dùng</h3><div class="tw"><table><tr><th>Vùng</th><th>Chỉnh</th></tr><tr><td>Khuôn mặt</td><td>Exposure +0,2 đến +0,4, Shadows nhẹ lên</td></tr><tr><td>Mắt (lòng trắng và mống mắt)</td><td>Exposure nhẹ, Clarity nhẹ; đừng làm lòng trắng trắng toát</td></tr><tr><td>Bầu trời</td><td>Highlights xuống, Temperature về phía xanh, Dehaze nhẹ</td></tr><tr><td>Hậu cảnh</td><td>Exposure −0,3, Saturation giảm, Clarity âm</td></tr><tr><td>Bốn góc</td><td>Tối nhẹ để giữ mắt người xem trong ảnh</td></tr></table></div>
+<h3>Giữ cho chỉnh sửa vô hình</h3><ul><li>Viền mặt nạ phải <b>mềm (feather)</b>; viền cứng tạo quầng sáng quanh người.</li><li>Phóng to kiểm tra viền tóc, viền lá, viền tay.</li><li>Bật/tắt mặt nạ liên tục để so; chỉnh nhẹ hơn mức bạn nghĩ.</li><li>Ánh sáng sau khi chỉnh phải vẫn hợp lý với nguồn sáng thật: mặt sáng lên ở phía có cửa sổ, không phải phía kia.</li></ul>
+<div class="case"><b>Ví dụ:</b> chân dung ở chợ Đồng Xuân, nền là đống hàng nhiều màu sặc sỡ. Mặt nạ "chủ thể" đảo ngược để chọn nền: Exposure −0,4, Saturation −30. Mặt nạ "da mặt": Exposure +0,25. Radial gradient tối nhẹ bốn góc. Không xóa gì, nhưng người bán hàng giờ là thứ đầu tiên mắt nhìn tới.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chỉnh một chân dung chỉ bằng mặt nạ (không dùng thanh chỉnh toàn ảnh). So với bản chỉnh toàn ảnh.</li><li>Dùng Linear Gradient lấy lại trời trong một ảnh phong cảnh mà không làm tối mặt đất.</li><li>Mở một ảnh đã chỉnh, bật/tắt từng mặt nạ và đánh giá cái nào thật sự cần.</li></ol>
+</section>
+
+<section class="lesson" id="bai-16" data-t="Retouch">
+<h2>Bài 16. Retouch</h2><p class="goal">Xóa bụi, vết bẩn và chi tiết gây phân tâm; làm mịn da có kiểm soát để giữ kết cấu thật.</p>
+<h3>Công cụ</h3><div class="tw"><table><tr><th>Công cụ</th><th>Cách hoạt động</th><th>Dùng khi</th></tr><tr><td>Spot Healing / Heal</td><td>Lấy mẫu xung quanh, hòa màu và sáng</td><td>Bụi cảm biến, mụn, vết nhỏ trên nền đều</td></tr><tr><td>Clone Stamp (Nhân bản)</td><td>Chép y nguyên từ vùng nguồn</td><td>Gần đường thẳng, mép vật, nơi Heal làm nhòe</td></tr><tr><td>Xóa nội dung (Content-Aware, Remove, Generative Remove)</td><td>Phần mềm tự đoán và vẽ lại vùng bị xóa</td><td>Dây điện, người qua đường, thùng rác. Luôn kiểm tra kỹ phần vẽ lại</td></tr><tr><td>Liquify (Hóa lỏng)</td><td>Bóp, kéo hình dạng</td><td>Chỉnh nếp áo, sợi tóc; với cơ thể người cần rất thận trọng</td></tr></table></div>
+<h3>Bụi và chi tiết gây phân tâm</h3><ul><li><b>Bụi cảm biến</b> hiện thành chấm mờ cố định ở cùng vị trí trên nhiều ảnh, rõ nhất trên trời ở khẩu nhỏ (f/11–f/16). Dùng chế độ hiển thị điểm bụi (Visualize Spots) để tìm; xóa một ảnh rồi đồng bộ cho cả bộ.</li><li>Xóa thứ <b>tạm thời và gây xao nhãng</b>: vết bẩn trên áo, sợi tóc vướng mặt, rác dưới đất, dây điện cắt ngang trời.</li><li>Xóa từ chi tiết lớn đến nhỏ, làm trên một lớp riêng để có thể quay lại.</li></ul>
+<h3>Retouch da chân dung</h3><ul><li><b>Xóa thứ tạm thời</b> (mụn, vết xước, quầng đỏ) bằng Heal. <b>Giữ thứ vĩnh viễn</b> (nốt ruồi, sẹo, tàn nhang) trừ khi người được chụp yêu cầu.</li><li><b>Làm đều da</b> bằng dodge and burn ở mức nhỏ (làm sáng vết tối, làm tối vết sáng) thay vì làm mờ.</li><li><b>Tách tần số (frequency separation)</b> tách màu và kết cấu ra hai lớp để làm đều màu mà giữ lỗ chân lông. Mạnh nhưng dễ quá tay.</li><li>Thanh làm mịn da tự động (Smooth Skin, Texture âm) dùng nhẹ: giảm khoảng 10–30% thay vì tối đa.</li><li><b>Kiểm tra ở 100%:</b> vẫn còn thấy lỗ chân lông và kết cấu da thì bạn đang làm đúng. Da như sáp hoặc nhựa là quá tay.</li><li>Lòng trắng mắt và răng: làm sáng và giảm vàng nhẹ; trắng toát trông giả.</li></ul>
+<h3>Đạo đức retouch</h3><ul><li><b>Ảnh báo chí, tư liệu:</b> không thêm, bớt, di chuyển nội dung. Chỉ chỉnh sáng, màu ở mức hợp lý.</li><li><b>Ảnh sản phẩm:</b> xóa bụi và vết bẩn được; không thay đổi hình dạng, màu hay tính năng của sản phẩm.</li><li><b>Chân dung:</b> hỏi người được chụp họ muốn chỉnh đến đâu. Thay đổi hình dạng cơ thể có thể làm tổn thương họ.</li></ul>
+<div class="case"><b>Tình huống:</b> khách muốn ảnh kỷ yếu "mịn như trên mạng". Thay vì kéo thanh làm mịn hết cỡ, xóa từng nốt mụn bằng Heal, dodge and burn nhẹ các vùng không đều, làm mịn da tự động 20%, giữ nguyên nốt ruồi ở cằm. Đưa bản so sánh cho khách xem ở kích thước điện thoại: da mịn, nhưng vẫn là gương mặt của họ.</div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp trời xanh ở f/16, tìm và xóa bụi cảm biến, đồng bộ sang 5 ảnh khác.</li><li>Xóa một người qua đường ở hậu cảnh bằng Heal, Clone và công cụ xóa tự động. So kết quả ở 100%.</li><li>Retouch một chân dung, xuất hai bản: một bản làm mịn nhẹ, một bản quá tay. Cho người khác đoán bản nào "thật" hơn.</li></ol>
+</section>
+
+<section class="lesson" id="bai-17" data-t="Khử nhiễu, làm nét và xuất ảnh">
+<h2>Bài 17. Khử nhiễu, làm nét và xuất ảnh</h2><p class="goal">Kiểm tra ở kích thước xem thực tế; chọn kích thước, định dạng, mức nén và không gian màu theo mục đích; giữ file gốc.</p>
+<h3>Khử nhiễu</h3><ul><li><b>Nhiễu độ sáng (luminance):</b> hạt sần đơn sắc. Giảm vừa phải; còn một chút hạt trông tự nhiên như phim.</li><li><b>Nhiễu màu (color):</b> chấm xanh đỏ lấm tấm ở vùng tối. Gần như luôn nên khử.</li><li>Khử nhiễu bằng AI (Lightroom Denoise, DxO PureRAW, Topaz…) hiện cho kết quả rất tốt với file RAW ISO cao, nhưng tạo file mới lớn và cần thời gian xử lý.</li><li>Khử nhiễu quá tay làm da và chất liệu như sáp; kiểm tra ở 100%.</li><li>Nhiễu hiện rõ nhất ở vùng tối bị kéo sáng; phơi sáng đủ lúc chụp vẫn là cách khử nhiễu tốt nhất.</li></ul>
+<h3>Làm nét qua ba giai đoạn</h3><div class="tw"><table><tr><th>Giai đoạn</th><th>Mục đích</th><th>Mẹo</th></tr><tr><td>Làm nét đầu vào (capture)</td><td>Bù độ mềm tự nhiên của cảm biến và ống kính</td><td>Mức mặc định của phần mềm RAW thường đủ. Dùng thanh Masking (giữ Alt) để chỉ làm nét các cạnh, không làm nét da và trời</td></tr><tr><td>Làm nét sáng tạo (vùng)</td><td>Nhấn mắt, chi tiết sản phẩm</td><td>Dùng mặt nạ, chỉ áp vào vùng cần</td></tr><tr><td>Làm nét đầu ra (output)</td><td>Bù cho việc thu nhỏ ảnh hoặc in</td><td>Chọn "cho màn hình" hoặc "cho giấy bóng/giấy mờ" khi xuất, mức Low hoặc Standard</td></tr></table></div><p>Làm nét không cứu được ảnh mất nét. Làm nét quá tay tạo viền trắng quanh cạnh và hạt nhiễu sắc lên.</p>
+<h3>Kiểm tra ở kích thước xem thực tế</h3><p>Ảnh đăng mạng xã hội thường được xem trên điện thoại, rộng khoảng 1080 pixel; ảnh in 10×15cm xem ở khoảng cách tay cầm. Xem ảnh ở 100% để phát hiện lỗi, nhưng đánh giá độ nét và nhiễu ở <b>đúng kích thước người khác sẽ xem</b>. Lỗi chỉ thấy ở 400% thường không đáng lo.</p>
+<h3>Xuất theo mục đích</h3><div class="tw"><table><tr><th>Mục đích</th><th>Kích thước</th><th>Định dạng · chất lượng</th><th>Không gian màu</th></tr><tr><td>Mạng xã hội</td><td>Chiều ngang 1080px (Instagram 1080×1350 cho 4:5); Facebook khoảng 2048px cạnh dài</td><td>JPEG, chất lượng khoảng 80–90%</td><td>sRGB</td></tr><tr><td>Website, gửi khách xem</td><td>Cạnh dài 2000–2500px</td><td>JPEG 80–85% hoặc WebP, AVIF cho web</td><td>sRGB</td></tr><tr><td>In ảnh</td><td>Đủ pixel cho khổ in ở 240–300 ppi</td><td>JPEG chất lượng cao nhất hoặc TIFF 8/16 bit, theo yêu cầu tiệm in</td><td>Hỏi tiệm in; đa số tiệm in phổ thông nhận sRGB</td></tr><tr><td>Lưu trữ, chỉnh tiếp</td><td>Kích thước đầy đủ</td><td>TIFF 16 bit hoặc giữ nguyên RAW + file chỉnh sửa</td><td>Adobe RGB hoặc ProPhoto RGB</td></tr></table></div><ul><li><b>sRGB</b> là chuẩn chung của web và đa số màn hình. Ảnh Adobe RGB hoặc ProPhoto đăng lên web mà trình duyệt, ứng dụng không đọc đúng sẽ bị nhạt màu.</li><li>Đặt tên file có hệ thống: <code>2026-12-20_HoTay_012.jpg</code>.</li><li><b>Xóa thông tin vị trí GPS</b> trong metadata trước khi đăng ảnh chụp ở nhà hoặc ảnh trẻ em. Có thể thêm thông tin bản quyền vào metadata.</li><li>Kiểm tra file xuất trên chính thiết bị người xem sẽ dùng (điện thoại).</li></ul>
+<h3>Giữ file gốc</h3><ul><li>Phần mềm như Lightroom, Capture One chỉnh <b>không phá hủy</b>: file RAW không bao giờ bị sửa; chỉnh sửa lưu trong catalog hoặc file đi kèm (.xmp). Muốn chỉnh lại năm sau vẫn được.</li><li>Sao lưu theo quy tắc <b>3-2-1</b>: 3 bản, 2 loại thiết bị, 1 bản ở nơi khác (ổ cứng ở nhà khác hoặc đám mây). Sao lưu cả catalog.</li><li>Dùng bản sao ảo (virtual copy) để thử nhiều cách chỉnh trên cùng một file gốc.</li><li>Khi chỉnh trong Photoshop: làm trên lớp riêng, lớp điều chỉnh (adjustment layer) và mặt nạ thay vì vẽ trực tiếp lên ảnh.</li></ul>
+<div class="calc"><h3>Máy tính khổ in</h3><div class="grid"><label>Chiều rộng ảnh (pixel)<input id="pw" type="number" value="6000"></label><label>Chiều cao ảnh (pixel)<input id="ph" type="number" value="4000"></label><label>Độ phân giải in (ppi)<input id="ppi" type="number" value="300"></label><label>Muốn in cạnh dài (cm)<input id="pcm" type="number" step="0.5" value="45"></label></div><div class="out" id="prOut"></div><p class="why">300 ppi cho ảnh xem gần; 200–240 ppi thường vẫn đẹp cho khổ lớn xem từ xa. Cắt cúp làm giảm số pixel nên giảm khổ in tối đa.</p></div>
+<h3 class="practice">Luyện tập</h3><ol><li>Chụp một ảnh ở ISO 6400, khử nhiễu bằng thanh thường và bằng AI. So ở 100% và ở kích thước điện thoại.</li><li>Tạo 3 preset xuất: mạng xã hội, gửi khách, in. Dùng thử với một ảnh.</li><li>Kiểm tra thư mục ảnh của bạn: có đủ 3 bản sao lưu chưa? Lập kế hoạch nếu chưa.</li></ol>
+</section>
+
+</main></div>
+
+<footer class="site-foot"><a href="../" class="hand">← về góc phố</a> · Dat's Sandbox · Hà Nội 2026</footer>
+
+<script src="../assets/sandbox.js"></script>
+<script>
+(function(){
+var KEY="photo-school-v1",S={done:{}};
+try{var x=JSON.parse(localStorage.getItem(KEY));if(x){S.done=x.done||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var L=[].slice.call(document.querySelectorAll(".lesson")),nav=document.getElementById("nav"),A=[],TOTAL=L.length;
+var PARTS=[[0,"Chặng 1 · Nền tảng hình ảnh"],[5,"Chặng 2 · Kỹ thuật chụp ảnh"],[10,"Chặng 3 · Chỉnh sửa ảnh"]];
+document.body.className="js";
+function el(t,txt,c){var e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e}
+L.forEach(function(s,i){
+ PARTS.forEach(function(p){if(p[0]===i)nav.appendChild(el("h4",p[1]))});
+ s.setAttribute("data-n","Bài "+(i+1));
+ var a=el("a");a.href="#"+s.id;a.appendChild(el("b",String(i+1)));a.appendChild(el("span",s.dataset.t));nav.appendChild(a);A.push(a);
+ var f=el("div",null,"foot"),prev=el("button","← Bài trước","btn"),m=el("button",null,"btn pri"),next=el("button","Bài sau →","btn");
+ prev.disabled=!i;next.disabled=i===L.length-1;
+ prev.onclick=function(){location.hash=L[i-1].id};next.onclick=function(){location.hash=L[i+1].id};
+ m.onclick=function(){if(S.done[s.id])delete S.done[s.id];else S.done[s.id]=1;save();paint()};
+ s.mark=m;f.appendChild(prev);f.appendChild(m);f.appendChild(next);s.appendChild(f);
+});
+var none=el("div","Không tìm thấy bài nào.","none");nav.appendChild(none);
+function paint(){var n=0;L.forEach(function(s,i){var d=!!S.done[s.id];if(d)n++;A[i].classList.toggle("done",d);s.mark.textContent=d?"✓ Đã đọc · bỏ đánh dấu":"Đánh dấu đã đọc"});
+ document.getElementById("count").textContent=n+"/"+TOTAL+" bài đã đọc";document.getElementById("prog").style.width=n/TOTAL*100+"%"}
+function show(scroll){var id=location.hash.slice(1),i=L.findIndex(function(s){return s.id===id});if(i<0)i=0;
+ L.forEach(function(s,j){s.classList.toggle("on",i===j);A[j].classList.toggle("on",i===j)});
+ if(A[i].scrollIntoView&&window.innerWidth>860)A[i].scrollIntoView({block:"nearest"});
+ if(scroll)window.scrollTo({top:document.querySelector(".wrap").offsetTop-10,behavior:"smooth"})}
+window.addEventListener("hashchange",function(){show(true)});paint();show(false);
+
+/* ---- Vòng màu 12 sắc (bài 5) ---- */
+(function(){var g=document.getElementById("wheel"),NS="http://www.w3.org/2000/svg",R=90,r=38;
+ for(var k=0;k<12;k++){var a0=(k*30-105)*Math.PI/180,a1=((k+1)*30-105)*Math.PI/180,p=document.createElementNS(NS,"path");
+  var P=function(a,rr){return (rr*Math.cos(a)).toFixed(1)+" "+(rr*Math.sin(a)).toFixed(1)};
+  p.setAttribute("d","M"+P(a0,r)+" L"+P(a0,R)+" A"+R+" "+R+" 0 0 1 "+P(a1,R)+" L"+P(a1,r)+" A"+r+" "+r+" 0 0 0 "+P(a0,r)+"Z");
+  p.setAttribute("fill","hsl("+(k*30)+" 70% 55%)");g.appendChild(p)}})();
+
+/* ---- Máy tính ---- */
+function $(i){return document.getElementById(i)}function v(i){return parseFloat($(i).value)||0}
+function num(n,d){return n.toLocaleString("vi-VN",{maximumFractionDigits:d==null?1:d})}
+function rows(o,r){o.innerHTML="";r.forEach(function(x){var d=el("div",x[0]+": "+x[1]);if(x[2])d.className=x[2];o.appendChild(d)})}
+function secs(s){s=String(s).trim().replace(",",".");var m=s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)return +m[1]/ +m[2];var x=parseFloat(s);return x>0?x:NaN}
+function tstr(t){if(t>=0.4)return num(t,1)+" giây";return "1/"+num(1/t,0)+" giây"}
+
+/* Bài 6: phơi sáng tương đương */
+function ev(){var N1=v("n1"),t1=secs($("t1").value),I1=v("i1"),N2=v("n2"),I2=v("i2"),o=$("evOut");
+ if(!(N1>0&&t1>0&&I1>0&&N2>0&&I2>0)){o.textContent="Nhập khẩu độ, ISO lớn hơn 0 và tốc độ dạng 1/125 hoặc số giây.";return}
+ var E=Math.log2(N1*N1/t1)-Math.log2(I1/100),t2=t1*(N2*N2)/(N1*N1)*(I1/I2);
+ rows(o,[["EV (quy về ISO 100)",num(E,1)],["Tốc độ cần dùng với f/"+num(N2,1)+", ISO "+num(I2,0),tstr(t2)],
+  ["Chênh lệch",num(Math.abs(Math.log2(t1/t2)),1)+" stop "+(t2<t1?"nhanh hơn":t2>t1?"chậm hơn":"(như cũ)")]])}
+["n1","t1","i1","n2","i2"].forEach(function(i){$(i).oninput=ev});
+
+/* Bài 6: nhòe chuyển động */
+function blur(){var sp=v("mv")/3.6,d=v("md"),f=v("mf"),w=+$("ms").value,px=v("mpx"),t=secs($("mt").value),o=$("mbOut");
+ if(!(sp>0&&d>0&&f>0&&px>0&&t>0)){o.textContent="Nhập đủ các ô, tốc độ màn trập dạng 1/250 hoặc số giây.";return}
+ var field=d*w/f,b=sp*t/field*px,need=2*field/(sp*px),hand=1/(f*36/w);
+ rows(o,[["Khung hình phủ ngang",num(field,2)+" m ở khoảng cách "+num(d,1)+" m"],["Độ nhòe chủ thể",num(b,1)+" pixel",b>2?"warn":""],
+  ["Tốc độ để nhòe ≤ 2 pixel",tstr(need)],["Tốc độ cầm tay an toàn (không chống rung)",tstr(hand)]])}
+["mv","md","mf","ms","mpx","mt"].forEach(function(i){$(i).oninput=blur});
+
+/* Bài 8: độ sâu trường ảnh */
+function dof(){var sz=$("sen").value.split(",").map(Number),w=sz[0],h=sz[1],f=v("fl"),N=v("fn"),s=v("dist")*1000,o=$("dofOut");
+ if(!(f>0&&N>0&&s>f)){o.textContent="Nhập tiêu cự, khẩu độ và khoảng cách (lớn hơn tiêu cự).";return}
+ var c=Math.sqrt(w*w+h*h)/1500,H=f*f/(N*c)+f,near=s*(H-f)/(H+s-2*f),far=s>=H?Infinity:s*(H-f)/(H-s),
+  fov=2*Math.atan(w/(2*f))*180/Math.PI,eq=f*Math.sqrt(36*36+24*24)/Math.sqrt(w*w+h*h);
+ function m(x){return num(x/1000,2)+" m"}
+ rows(o,[["Vùng nét","từ "+m(near)+" đến "+(far===Infinity?"vô cực":m(far))],["Tổng độ sâu",far===Infinity?"vô cực":m(far-near)],
+  ["Khoảng cách siêu tiêu",m(H)+" (nét từ khoảng "+m(H/2)+" đến vô cực)"],["Trường nhìn ngang",num(fov,1)+"°"],["Tương đương trên full frame","≈ "+num(eq,0)+"mm"]])}
+["sen","fl","fn","dist"].forEach(function(i){$(i).oninput=dof});
+
+/* Bài 17: khổ in */
+function print(){var w=v("pw"),h=v("ph"),p=v("ppi"),cm=v("pcm"),o=$("prOut");
+ if(!(w>0&&h>0&&p>0)){o.textContent="Nhập kích thước ảnh và ppi lớn hơn 0.";return}
+ var L=Math.max(w,h),S=Math.min(w,h),r=[["Số pixel",num(w*h/1e6,1)+" megapixel"],["Khổ in tối đa ở "+num(p,0)+" ppi",num(L/p*2.54,1)+" × "+num(S/p*2.54,1)+" cm"]];
+ if(cm>0){var got=L/(cm/2.54);r.push(["In cạnh dài "+num(cm,1)+" cm đạt",num(got,0)+" ppi",got<200?"warn":""])}
+ rows(o,r)}
+["pw","ph","ppi","pcm"].forEach(function(i){$(i).oninput=print});
+ev();blur();dof();print();
+
+/* ---- Tìm kiếm ---- */
+var txt=L.map(function(x){return (x.dataset.t+" "+x.textContent).toLowerCase()});
+$("find").oninput=function(){var q=this.value.trim().toLowerCase(),first=-1,cnt=0;
+ L.forEach(function(x,i){var hit=!q||txt[i].indexOf(q)>-1;A[i].style.display=hit?"":"none";if(hit){cnt++;if(first<0)first=i}});
+ [].forEach.call(nav.querySelectorAll("h4"),function(h){h.style.display=q?"none":""});
+ none.style.display=cnt?"none":"block";
+ var cur=Math.max(0,L.findIndex(function(x){return x.classList.contains("on")}));
+ if(q&&first>-1&&txt[cur].indexOf(q)<0)location.hash=L[first].id};
+})();
+</script>
+</body>
+</html>

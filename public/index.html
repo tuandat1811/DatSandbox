@@ -44,7 +44,7 @@ a.shop:hover{transform:translateY(-6px);color:var(--ink);box-shadow:0 22px 40px 
 
   <header class="topbar">
     <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="26" width="22" height="4" rx="2" fill="var(--lake)"/><rect x="9" y="17" width="14" height="9" fill="var(--ochre)"/><rect x="12" y="10" width="8" height="7" fill="var(--ochre)"/><path d="M11 10 Q16 2 21 10Z" fill="var(--red)"/><path d="M14 26v-4a2 2 0 0 1 4 0v4z" fill="var(--tile)"/></svg>Dat's Sandbox</a>
-    <nav><a href="./" aria-current="page">Góc phố</a><a href="game-producer/">Game Producer</a><a href="lam-phim/">Làm phim</a><button class="theme-btn" type="button">☾</button></nav>
+    <nav><a href="./" aria-current="page">Góc phố</a><a href="game-producer/">Game Producer</a><a href="lam-phim/">Làm phim</a><a href="chup-anh/">Chụp ảnh</a><button class="theme-btn" type="button">☾</button></nav>
   </header>
 
 
@@ -175,6 +175,24 @@ a.shop:hover{transform:translateY(-6px);color:var(--ink);box-shadow:0 22px 40px 
         <span class="go">Rẽ vào phố →</span>
       </a>
 
+      <a class="shop paper" href="chup-anh/">
+        <div class="awning" aria-hidden="true"></div>
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="22" y="12" width="20" height="10" rx="3" fill="var(--tile)"/>
+          <rect x="6" y="18" width="52" height="36" rx="7" fill="var(--lake)"/>
+          <circle cx="32" cy="36" r="13" fill="var(--paper)"/>
+          <circle cx="32" cy="36" r="8" fill="var(--ink)"/>
+          <circle cx="29" cy="33" r="2.5" fill="var(--paper)" opacity=".8"/>
+          <circle cx="49" cy="26" r="3" fill="var(--ochre)"/>
+        </svg>
+        <span class="chip">Phố Hàng Ảnh</span>
+        <h3>Tiệm ảnh nhỏ</h3>
+        <p>17 bài chụp ảnh và chỉnh sửa ảnh cơ bản: chủ thể, bố cục, ánh sáng, màu sắc, phơi sáng, lấy nét, RAW, tạo dáng, chọn ảnh, chỉnh màu, mặt nạ, retouch và xuất ảnh.</p>
+        <div class="pbar" aria-hidden="true"><i id="caBar"></i></div>
+        <div class="meta"><span class="chip" id="caCount">17 bài</span><span class="chip">4 máy tính kỹ thuật</span></div>
+        <span class="go">Rẽ vào phố →</span>
+      </a>
+
       <div class="shop paper empty">
         <svg class="ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54h44M14 54V28M50 54V28M8 28l6-12h36l6 12z"/><path d="M26 54V40h12v14"/></svg>
         <p>Mặt bằng còn trống.<br>Gian hàng tiếp theo sẽ mở ở đây.</p>
@@ -194,6 +212,9 @@ try{var d=(JSON.parse(localStorage.getItem("gp-academy-v1"))||{}).done||{},n=Obj
 /* Tiến độ Xưởng phim nhỏ */
 try{var d2=(JSON.parse(localStorage.getItem("film-school-v1"))||{}).done||{},n2=Object.keys(d2).length;
  if(n2){document.getElementById("lpCount").textContent=n2+"/22 bài đã đọc";document.getElementById("lpBar").style.width=n2/22*100+"%"}}catch(e){}
+/* Tiến độ Tiệm ảnh nhỏ */
+try{var d3=(JSON.parse(localStorage.getItem("photo-school-v1"))||{}).done||{},n3=Object.keys(d3).length;
+ if(n3){document.getElementById("caCount").textContent=n3+"/17 bài đã đọc";document.getElementById("caBar").style.width=n3/17*100+"%"}}catch(e){}
 </script>
 </body>
 </html>

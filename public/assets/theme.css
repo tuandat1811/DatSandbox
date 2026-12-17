@@ -121,9 +121,12 @@ a:hover{color:var(--tile)}
 .site-foot .hand{font-size:18px}
 
 @media (max-width:560px){
-  .topbar{padding:12px 14px}
-  .brand{font-size:17px}.brand svg{width:28px;height:28px}
-  .topbar nav a[aria-current]{display:none}
+  /* Điện thoại: logo và nút ngày/đêm ở hàng trên, các phố thành một hàng riêng cuộn ngang được */
+  .topbar{padding:12px 14px 6px;flex-wrap:wrap;position:relative;row-gap:8px}
+  .brand{font-size:17px;min-height:40px}.brand svg{width:28px;height:28px}
+  .topbar nav{overflow-x:auto;scrollbar-width:none;gap:4px;margin:0 -6px;width:calc(100% + 12px)}
+  .topbar nav::-webkit-scrollbar{display:none}
   .topbar nav a{font-size:17px;padding:4px 8px}
+  .theme-btn{position:absolute;top:12px;right:14px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
