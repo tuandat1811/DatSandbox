@@ -97,9 +97,20 @@ a:hover{color:var(--tile)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px/1 var(--head)}
 .brand:hover{color:var(--ink)}
 .brand svg{width:34px;height:34px}
-.topbar nav{display:flex;gap:6px;align-items:center}
-.topbar nav a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);padding:4px 12px;border-radius:20px;white-space:nowrap}
-.topbar nav a:hover,.topbar nav a[aria-current]{background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.topbar nav{display:flex;gap:10px;align-items:center}
+/* Dropdown "Các phố" */
+.streets{position:relative}
+.streets summary{list-style:none;cursor:pointer;font:19px/1 var(--hand);color:var(--ink);padding:9px 14px;border-radius:20px;
+  display:flex;align-items:center;gap:6px;user-select:none}
+.streets summary::-webkit-details-marker{display:none}
+.streets summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.streets[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.streets summary:hover,.streets[open] summary{background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.streets .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:190px;padding:6px;display:flex;flex-direction:column}
+.streets .menu a{font:18px/1.2 var(--hand);text-decoration:none;color:var(--ink);padding:9px 12px;border-radius:9px;white-space:nowrap;position:relative}
+.streets .menu a:hover{background:var(--soft)}
+.streets .menu a[aria-current]{color:var(--red)}
+.streets .menu a[aria-current]::after{content:"•";margin-left:8px}
 .theme-btn{font:inherit;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:color-mix(in srgb,var(--paper) 65%,transparent);
   color:var(--ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;transition:transform .3s}
 .theme-btn:hover{transform:rotate(-20deg)}
@@ -125,12 +136,9 @@ a:hover{color:var(--tile)}
 .site-foot .hand{font-size:18px}
 
 @media (max-width:560px){
-  /* Điện thoại: logo và nút ngày/đêm ở hàng trên, các phố thành một hàng riêng cuộn ngang được */
-  .topbar{padding:12px 14px 6px;flex-wrap:wrap;position:relative;row-gap:8px}
+  .topbar{padding:12px 14px 6px}
   .brand{font-size:17px;min-height:40px}.brand svg{width:28px;height:28px}
-  .topbar nav{overflow-x:auto;scrollbar-width:none;gap:4px;margin:0 -6px;width:calc(100% + 12px)}
-  .topbar nav::-webkit-scrollbar{display:none}
-  .topbar nav a{font-size:17px;padding:4px 8px}
-  .theme-btn{position:absolute;top:12px;right:14px}
+  .topbar nav{gap:6px}
+  .streets summary{font-size:17px;padding:8px 10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

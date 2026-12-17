@@ -13,6 +13,13 @@
     try{localStorage.setItem(KEY,t)}catch(_){}
     apply(t);});
 
+  /* Dropdown "Các phố": đóng khi bấm ra ngoài hoặc nhấn Esc */
+  document.addEventListener("click",function(e){
+    document.querySelectorAll("details.streets[open]").forEach(function(d){if(!d.contains(e.target))d.open=false;});});
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    document.querySelectorAll("details.streets[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus();});});
+
   function sprinkle(sel,n,make){document.querySelectorAll(sel).forEach(function(box){
     for(var i=0;i<n;i++){var e=document.createElement("i");make(e,i);box.appendChild(e);}});}
   sprinkle(".seeds",9,function(e){
