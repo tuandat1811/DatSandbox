@@ -13,7 +13,11 @@
   --cloud:#ffffff; --far:#cfd3c4; --win:#4f7a63; --lamp:#f6c453;
   --tower:#e2d3ad; --tower-dark:#b49e72; --isle:#6f8a55; --water:#3e6c5f;
   --shadow:0 1px 0 rgba(120,80,30,.08),0 10px 28px -14px rgba(90,60,20,.38);
-  --head:'Lora',Georgia,serif; --body:'Nunito',system-ui,sans-serif; --hand:'Patrick Hand','Nunito',cursive;
+  /* Font dự phòng phải có đủ dấu tiếng Việt (Georgia, Comic Sans thì không),
+     vì chúng hiện ra trong lúc Google Fonts chưa tải xong hoặc bị chặn. */
+  --head:'Lora','Noto Serif',Cambria,'Times New Roman',serif;
+  --body:'Nunito','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --hand:'Patrick Hand','Nunito','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
   color-scheme:light;
 }
 :root[data-theme="night"]{
