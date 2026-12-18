@@ -8,7 +8,7 @@ Site tĩnh thuần HTML/CSS/JS, không cần build.
 ```
 public/                         Toàn bộ site (thư mục được deploy)
   index.html                    Trang chủ "góc phố": mỗi chủ đề là một "con phố"
-  game-producer/index.html      Học viện Game Producer: 30 bài, đánh dấu đã đọc, tìm kiếm, 4 máy tính số liệu
+  game-producer/index.html      Học viện Game Producer: 39 bài, đánh dấu đã đọc, tìm kiếm, 8 máy tính số liệu
   lam-phim/index.html           Xưởng phim nhỏ: 22 bài làm phim và dựng phim, 4 máy tính kỹ thuật
   chup-anh/index.html           Tiệm ảnh nhỏ: 17 bài chụp ảnh và chỉnh sửa ảnh, 4 máy tính kỹ thuật
   assets/theme.css              Theme dùng chung (màu, mây, cảnh hồ, giấy dó, nút, chế độ ngày/đêm)
